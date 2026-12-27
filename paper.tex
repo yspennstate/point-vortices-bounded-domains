@@ -1,0 +1,1484 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,longtable}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cx}{\mathbb{C}}
+\newcommand{\Om}{\Omega}
+\newcommand{\bOm}{\overline{\Omega}}
+\newcommand{\dOm}{\partial\Omega}
+\newcommand{\Conf}{\mathcal{C}_N}
+\newcommand{\Tm}{\mathcal{T}}
+\newcommand{\Ham}{\mathcal{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\unit}{\mathbf{e}}
+\newcommand{\meas}{\mathfrak{m}}
+\newcommand{\dmax}{d_{*}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+% anchor used by the table of notation
+\newcommand{\defhere}[1]{\phantomsection\label{def:#1}}
+
+\title[Point vortices in bounded planar domains]{Point vortices in bounded planar
+domains:\\ global existence\\ for vortices of the same sign and for three vortices with generic strengths}
+\date{December 2026}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{76B47, 34A12, 37N10, 35J08}
+\keywords{Point vortices, Kirchhoff--Routh system, global existence, vortex collision,
+three-vortex problem, Green function}
+
+\pagestyle{plain}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx}
+\begin{document}
+
+\begin{abstract}
+We study the point vortex system in a bounded planar domain with $C^{2,1}$ boundary,
+which need not be simply connected. First, if all strengths have the same sign, then no
+two vortices collide and no vortex reaches the boundary in finite time. Second, for
+three vortices with arbitrary nonzero strengths $a_1,a_2,a_3$, no vortex reaches the
+boundary in finite time, and every solution is global if
+$a_1a_2+a_1a_3+a_2a_3\neq0$; if this number vanishes, a finite-time singularity can only
+be a collision of all three vortices at an interior point. Both results rest on one
+estimate. Let $d$ be the distance to the boundary, $\kappa$ the curvature of the
+boundary, and $q=d-\kappa d^2/2$ near the boundary. When two points move along the
+rotated gradient of $q$, the Green function changes at a rate bounded by a constant
+times the sum of their distances to the boundary, however close the two points are to
+each other.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In a planar domain, the point vortex system of Helmholtz, Kirchhoff and Routh describes
+an ideal incompressible fluid whose vorticity is concentrated at finitely many points.
+It is a system of ordinary differential equations which ceases to make sense when two
+vortices meet or when a vortex reaches the boundary. Whether this can happen in finite
+time depends on the signs of the strengths and on the domain.
+
+In the whole plane, three vortices can collide at a single point. This happens only if
+the sum of the pairwise products of the strengths vanishes and a certain second moment
+is zero; see \cite[Proposition~2.1]{GrottoPappalettera}, where the classical literature
+is cited. In a bounded domain two new effects appear. The conserved energy contains the
+self-interaction of each vortex with the boundary and the interaction between vortices,
+and near the boundary large terms of opposite signs can cancel, so that the energy alone
+does not keep the vortices inside. Moreover, a general domain has no symmetry, and the
+moments that are conserved in the plane are lost.
+
+For almost every initial configuration, with strengths of arbitrary signs, global
+existence in bounded domains with $C^{2,\alpha}$ boundary was proved by Donati
+\cite[Theorem~1.2]{Donati}. As to statements for every initial configuration, Donati,
+Godard-Cadillac and Iftimie showed that vortices of the same sign never reach the boundary in
+the disc and in the half-plane \cite[Theorem~2.1]{DGI}, and obtained a necessary
+condition for this to happen in a general $C^3$ domain \cite[Theorem~2.2]{DGI}. For two
+vortices in a finitely connected domain with $C^\infty$ boundary, F\'ejoz and Wang
+proved that the flow is complete, for strengths of the same or of opposite signs
+\cite[Theorem~A]{FejozWang}. For three vortices with arbitrary nonzero strengths, Yang
+proved that no vortex reaches the boundary in finite time in the half-plane
+\cite[Theorem~3.1]{YangI} and in the quadrant \cite[Theorem~5.9]{YangII}, and
+constructed triple collisions when the sum of pairwise products vanishes
+\cite[Theorem~4.3]{YangI}, \cite[Theorem~6.2]{YangII}.
+
+We prove the following in an arbitrary bounded domain with $C^{2,1}$ boundary; precise
+statements are given in Section~\ref{sec:setting}.
+\begin{itemize}
+ \item Any number of vortices with strengths of the same sign exist for all times
+ (Theorem~\ref{thm:same}). For two vortices in a domain with $C^\infty$ boundary, without external field and with the circulations given by a hydrodynamic Green function, this is contained in \cite[Theorem~A]{FejozWang}. To our knowledge it is new for three or more vortices in general domains.
+ \item Three vortices with arbitrary nonzero strengths never reach the boundary in
+ finite time. If $a_1a_2+a_1a_3+a_2a_3\ne0$ they also never collide, so that every
+ solution is global (Theorem~\ref{thm:three}).
+\end{itemize}
+As far as we know the second statement is new in general domains. When the sum of
+pairwise products vanishes, triple collisions do occur, at every point
+of the domain (Proposition~\ref{prop:collide}). This is not surprising: such solutions
+are known in the half-plane and in the quadrant \cite{YangI,YangII}, and in smooth simply
+connected domains for strengths proportional to $-1,2,2$
+\cite[Proposition~2.16]{GrottoPappalettera}. They also exist near a point of a surface \cite[Theorem~1.3]{DKK}, and \cite[Remark~1.4]{DKK} says that surfaces with boundary are similar. We include a short proof to show that
+the condition in Theorem~\ref{thm:three} cannot be removed.
+
+\subsection*{The idea}
+In the half-plane the sum $\sum_ia_i\,d(X_i)$, where $d$ is the distance to the boundary,
+is conserved, and in the unit disc the same is true with $d$ replaced by
+$q(p)=(1-|p|^2)/2=d(p)-d(p)^2/2$. The reason is that the rotated gradient of $q$
+generates translations, respectively rotations, and these preserve the Green function
+$G$. In a general domain we set $q=d-\kappa d^2/2$ near the boundary, where $\kappa$ is
+the curvature of the boundary, extended inwards. Let $W=J\nabla q$, with $J$ the
+rotation by a right angle. Up to an error of the order of $d$, the derivative of $W$ is
+that of an infinitesimal rigid motion, and $W$ satisfies
+\[
+ \bigl|W(p)\cdot\nabla_1G(p,p')+W(p')\cdot\nabla_1G(p',p)\bigr|
+ \le C\,\bigl(d(p)+d(p')\bigr)
+\]
+for all distinct $p,p'$, with no restriction on $|p-p'|$
+(Proposition~\ref{prop:two}). Consequently $\sum_ia_i\,q(X_i)$, although not conserved,
+changes slowly when the vortices are close to the boundary. For vortices of the same sign
+this, together with a weak limit of the positions (Lemma~\ref{lem:measure}), is enough to keep them away from it. For three vortices with mixed signs the sum
+has no sign, and we combine it with the energy, treating the two vortices of the same sign,
+when they are very close to each other, as a single vortex.
+
+We also use that the positions of the vortices have a limit in a weak sense near a
+singular time (Lemma~\ref{lem:measure}). Under a condition which excludes groups of
+vortices of total strength zero, much stronger results, with H\"older continuity, are due
+to Donati and Godard-Cadillac \cite[Theorem~1.3]{DGC}. For three vortices we have to
+treat such groups as well.
+
+\section{Setting and statements}\label{sec:setting}
+
+\subsection{Domain and Green function}
+\phantomsection\label{def:Om}
+Throughout, $\Om\subset\R^2$ is a bounded connected open set whose boundary $\dOm$ is of
+class $C^{2,1}$; it consists of finitely many closed curves. We identify $\R^2$ with
+$\Cx$. \phantomsection\label{def:d}Let $d(p)=\dist(p,\dOm)$, and \phantomsection\label{def:J}let $J(v_1,v_2)=(-v_2,v_1)$,
+which in complex notation is multiplication by $i$.
+
+Let \phantomsection\label{def:G}$G$ be the Green function of minus the Laplacian in $\Om$ with Dirichlet
+condition, normalised so that its singularity at \phantomsection\label{def:points}$p'$ is $-\log|p-p'|$:
+\[
+ G(p,p')=-\log|p-p'|+H(p,p'),
+\]
+\phantomsection\label{def:H}
+where $H(\cdot,p')$ is the harmonic function in $\Om$ equal to $\log|\cdot-p'|$ on
+$\dOm$. Then $G$ and $H$ are symmetric, $H$ is smooth in $\Om\times\Om$, and by
+comparison
+\phantomsection\label{def:Ld}
+\begin{equation}\label{eq:Gbound}
+ 0\le G(p,p')\le\log\frac{L}{|p-p'|}\qquad(p\ne p'),
+\end{equation}
+where $L\ge\diam\Om$ is fixed. We write $\nabla_1G$ for the gradient in the first
+argument; the gradient of $G(p,p')$ with respect to $p'$ is $\nabla_1G(p',p)$.
+\phantomsection\label{def:B}The Robin function is $B(p)=H(p,p)$. Note that
+$\nabla B(p)=2\nabla_1H(p,p)$.
+
+\subsection{The system}
+\phantomsection\label{def:N}
+Let $N\ge1$, \phantomsection\label{def:a}let $a_1,\dots,a_N$ be nonzero real numbers, the strengths, and
+let \phantomsection\label{def:Conf}
+\[
+ \Conf=\{Y=(Y_1,\dots,Y_N)\in\Om^N:\ Y_i\ne Y_j\text{ for }i\ne j\}.
+\]
+\phantomsection\label{def:U}
+Let $\Tm\subset\R$ be an open interval containing $0$. We consider an external field
+$U(t,Y,p)\in\R^2$, $(t,Y,p)\in\Tm\times\Conf\times\bOm$, such that:
+\begin{itemize}
+ \item[(U1)] $U$ is continuous, and locally Lipschitz in $(Y,p)\in\Conf\times\Om$,
+ locally uniformly in $t$;
+ \item[(U2)] \phantomsection\label{def:M}for all $(t,Y)$ the map $p\mapsto U(t,Y,p)$ belongs to
+ $C^1(\bOm)$, and $\|U(t,Y,\cdot)\|_{C^1(\bOm)}\le M(t)$, where $M$ is bounded on
+ compact subsets of $\Tm$;
+ \item[(U3)] $U(t,Y,\cdot)$ is tangent to $\dOm$.
+\end{itemize}
+\phantomsection\label{def:X}
+The positions $X(t)=(X_1(t),\dots,X_N(t))\in\Conf$ evolve according to
+\begin{equation}\label{eq:sys}
+ \dot X_i=\sum_{j\ne i}a_j\,J\nabla_1G(X_i,X_j)+\tfrac12a_i\,J\nabla B(X_i)
+ +U(t,X,X_i),\qquad 1\le i\le N.
+\end{equation}
+The right-hand side is continuous in $t$ and locally Lipschitz in $X\in\Conf$. Hence for
+every $X(0)\in\Conf$ there is a unique maximal solution, and if it ceases to exist before
+an endpoint of $\Tm$ then it leaves every compact subset of $\Conf$. The same field
+$U(t,X,\cdot)$ acts on all vortices. A solution is called global if it is defined on all
+of $\Tm$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:same}
+Let $a_1,\dots,a_N$ have the same sign, and assume \textup{(U1)--(U3)}. Then every
+maximal solution of \eqref{eq:sys} is global. In particular, on every compact subinterval
+of $\Tm$ the mutual distances of the vortices and their distances to $\dOm$ are bounded
+below by positive constants.
+\end{theorem}
+
+\phantomsection\label{def:Theta}
+For three vortices put
+\[
+ \Theta=a_1a_2+a_1a_3+a_2a_3 .
+\]
+
+\begin{theorem}\label{thm:three}
+Let $N=3$, let $a_1,a_2,a_3$ be arbitrary nonzero numbers, and assume
+\textup{(U1)--(U3)}. Let $X$ be a solution of \eqref{eq:sys} on $[0,T)$ with
+$T\in\Tm$, $T>0$.
+\begin{enumerate}
+ \item[(i)] No vortex approaches the boundary: $\inf_{[0,T)}d(X_i)>0$ for $i=1,2,3$.
+ \item[(ii)] If $\Theta\ne0$, the solution extends beyond $T$. Hence every maximal
+ solution is global.
+ \item[(iii)] If $\Theta=0$ and the solution does not extend beyond $T$, then the three
+ vortices converge, as $t\to T$, to one point of $\Om$, and each of the quotients of
+ their mutual distances stays bounded.
+\end{enumerate}
+The same statements hold backwards in time.
+\end{theorem}
+
+The next statement is the converse of (ii). It needs some regularity of the external
+field where the three positions coincide.
+\begin{itemize}
+ \item[(U4)] $U$ is defined for all $(t,Y,p)\in\Tm\times\Om^3\times\Om$, and is locally
+ Lipschitz in $(Y,p)$, locally uniformly in $t$.
+\end{itemize}
+
+\begin{proposition}\label{prop:collide}
+Let $N=3$, $\Theta=0$, and assume \textup{(U1)--(U4)}. For every point $x_*\in\Om$ and
+every $T\in\Tm$ there are \phantomsection\label{def:xstar}$t_0<T$, a constant $C$, and a solution of \eqref{eq:sys} on
+$[t_0,T)$ such that $X_i(t)\to x_*$ as $t\to T$ for $i=1,2,3$, and
+$C^{-1}\sqrt{T-t}\le|X_i(t)-X_j(t)|\le C\sqrt{T-t}$ for $i\ne j$.
+\end{proposition}
+
+Theorem~\ref{thm:three} and Proposition~\ref{prop:collide} concern a given triple of
+strengths. When $\Theta=0$ many individual solutions are of course global: for the point vortex system of \cite[equation~(5)]{Donati}, which in a simply connected domain is \eqref{eq:sys} with $U=0$, almost every initial configuration gives a global solution \cite[Theorem~1.2]{Donati}.
+
+\subsection{The Euler point vortex system}\label{ssec:euler}
+Let $\Gamma_1,\dots,\Gamma_\nu$ be the inner components of $\dOm$, and \phantomsection\label{def:wm}let $\varpi_n$ be
+the harmonic function in $\Om$ equal to $1$ on $\Gamma_n$ and to $0$ on the other
+components. In a multiply connected domain the velocity field of the fluid contains a
+harmonic part fixed by the circulations around the holes, which are constants of the
+motion \cite[equation~(5)]{Donati}, \cite[equation~(3.7)]{DGI}. In the present notation
+this is \eqref{eq:sys} with \phantomsection\label{def:cn}
+\begin{equation}\label{eq:harm}
+ U(t,Y,p)=\sum_{n=1}^\nu c_n(Y)\,J\nabla\varpi_n(p),
+\end{equation}
+where each coefficient $c_n$ is an affine function of the numbers
+$\sum_ja_j\varpi_l(Y_j)$, $1\le l\le\nu$, with constants determined by the domain and the circulations.
+(In simply connected domains $U=0$.)
+
+\begin{corollary}\label{cor:euler}
+In every bounded domain with $C^{2,1}$ boundary, and for all values of the circulations,
+the following holds for the Euler point vortex system. Vortices of the same sign exist for
+all times. Three vortices never reach the boundary in finite time, and all solutions
+with the strengths $a_1,a_2,a_3$ are global if and only if $\Theta\ne0$.
+\end{corollary}
+
+\begin{proof}
+By Schauder regularity \cite[Theorem~2.35]{FRRO}, $\varpi_n\in C^{2,\alpha}(\bOm)$ for
+$\alpha\in(0,1)$. Hence $J\nabla\varpi_n\in C^1(\bOm)$, and it is tangent to $\dOm$
+because $\varpi_n$ is locally constant there. The coefficients $c_n$ are smooth in
+$Y\in\Om^N$ and bounded, since $0\le\varpi_l\le1$. So \textup{(U1)--(U4)} hold with
+$\Tm=\R$. Theorems~\ref{thm:same} and~\ref{thm:three} give everything except the ``only
+if'' part. For that, apply Proposition~\ref{prop:collide}: the system does not depend on
+time, so a translation in time turns the solution on $[t_0,0)$ into one which starts at
+time $0$ and ceases to exist at time $-t_0>0$.
+\end{proof}
+
+\begin{remark}
+Some authors use a Green function which is constant, rather than zero, on the inner
+components, with prescribed periods, see for instance \cite{FejozWang}. It differs from
+$G$ by a quadratic polynomial in $\varpi_1(p),\dots,\varpi_\nu(p)$,
+$\varpi_1(p'),\dots,\varpi_\nu(p')$, and the corresponding vortex system is again of the
+form \eqref{eq:sys}, \eqref{eq:harm} with other affine coefficients. The results apply
+to it. A change of sign convention in the equations amounts to reversing time.
+\end{remark}
+
+\section{Boundary charts and the Green function}\label{sec:charts}
+
+\phantomsection\label{def:halfdisc}
+For $c>0$ let $D_c=\{|z|<c\}$, $D_c^+=D_c\cap\{\Im z>0\}$ and $I_c=(-c,c)$. We write
+$z=x+iy$ and $w=u+iv$. \phantomsection\label{def:alpha}Fix $\alpha\in(0,1)$. Letters $C$ denote positive
+constants which depend on $\Om$ and the chosen charts, and, where this is clear from the
+context, on the other data; their value may change from line to line.
+
+\begin{lemma}\label{lem:chart}
+\phantomsection\label{def:f}
+For every $p_0\in\dOm$ there is an injective map $f\colon D_1^+\cup I_1\to\bOm$ with
+$f(0)=p_0$, $f(D_1^+)\subset\Om$, $f(I_1)\subset\dOm$, which is holomorphic in $D_1^+$,
+belongs to $C^{2,\alpha}(\overline{D_1^+})$, is bi-Lipschitz, has $|f'|$ bounded above
+and below, is such that $f(D_c^+\cup I_c)$ is a neighbourhood of $p_0$ in $\bOm$ for
+every $c\in(0,1]$, and satisfies
+\begin{equation}\label{eq:dy}
+ C^{-1}y\le d(f(z))\le Cy\qquad(z\in D^+_{1/2}).
+\end{equation}
+The diameter of $f(D_1^+)$ can be made arbitrarily small.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:uvPhi}Fix $p_1\in\Om$ and let $\mathsf u=G(\cdot,p_1)$. The function
+$\mathsf u+\log|\cdot-p_1|$ is harmonic with smooth boundary values, so by
+\cite[Theorem~2.35]{FRRO} $\mathsf u$ is of class $C^{2,\alpha}$ up to $\dOm$, away from
+$p_1$. It is positive in $\Om\setminus\{p_1\}$ and vanishes on $\dOm$, hence
+$\nabla\mathsf u(p_0)\ne0$ by the Hopf lemma \cite[Lemma~1.15]{FRRO}. In a simply
+connected neighbourhood of $p_0$ in $\Om$ let $\mathsf v$ be a harmonic conjugate such
+that $\Phi=\mathsf v+i\mathsf u$ is holomorphic. Then $\Phi$ is $C^{2,\alpha}$ up to
+$\dOm$ near $p_0$ and $\Phi'(p_0)\ne0$, so by the inverse function theorem $\Phi$ maps a
+neighbourhood of $p_0$ in $\bOm$ diffeomorphically onto a neighbourhood of
+$\Phi(p_0)\in\R$ in the closed upper half-plane. Set
+\phantomsection\label{def:lam0}$f(z)=\Phi^{-1}(\mathsf v(p_0)+\lambda_0 z)$ with $\lambda_0>0$ small; then $f'$ is nearly
+constant, and all the properties except \eqref{eq:dy} are clear. In \eqref{eq:dy} the
+upper bound follows from $d(f(z))\le|f(z)-f(x)|$. For the lower bound, the points of
+$\dOm$ outside $f(I_1)$ have a positive distance $\eps$ to $f(D^+_{1/2})$. If
+$d(f(z))<\eps$, a nearest boundary point is $f(x')$ with $x'\in I_1$, and
+$d(f(z))=|f(z)-f(x')|\ge C^{-1}|z-x'|\ge C^{-1}y$. If $d(f(z))\ge\eps$ the bound is
+trivial.
+\end{proof}
+
+\phantomsection\label{def:mu}
+In a chart let $\mu=f''/f'$, which is holomorphic in $D_1^+$ and H\"older continuous up
+to $I_1$. \phantomsection\label{def:kappa}Let $\kappa$ be the curvature of $\dOm$, with the sign which
+makes $\kappa=1$ on the boundary of the unit disc. It is Lipschitz continuous since
+$\dOm\in C^{2,1}$.
+
+\begin{lemma}\label{lem:mu}
+On $D^+_{1/4}$,
+\[
+ |\partial_x\Im\mu|\le C,\qquad |\mu'|\le C\log(e/y),\qquad |\mu''|\le C/y .
+\]
+\end{lemma}
+
+\begin{proof}
+On $I_1$ the argument $\theta$ of $f'$ is the direction angle of the tangent to $\dOm$,
+and $\partial_x\theta=\Im\mu$. \phantomsection\label{def:sarc}If $\mathsf s$ is the arclength, then
+$d\mathsf s=|f'|\,dx$ and $d\theta=\kappa\,d\mathsf s$, so that
+$\Im\mu(x)=\kappa(f(x))\,|f'(x)|$. The right-hand side is Lipschitz on compact
+subintervals. \phantomsection\label{def:beta}Take $\chi\in C_c^\infty(I_{3/4})$ equal to $1$ on
+$[-1/2,1/2]$, let $g_0=\chi\Im\mu|_{I_1}$, extended by zero, and let $\tilde g_0$ be its
+Poisson extension to the upper half-plane. The difference $\Im\mu-\tilde g_0$ is bounded
+and harmonic in $D^+_{1/2}$ and vanishes on $I_{1/2}$. By odd reflection its gradient is
+bounded on $D^+_{3/8}$. Next, $\partial_x\tilde g_0$ is the Poisson extension of $g_0'$,
+hence bounded. Finally, the Poisson kernel
+$\mathcal P_y(\mathsf x)=y/(\pi(\mathsf x^2+y^2))$ satisfies
+$|\partial_y\mathcal P_y(\mathsf x)|\le1/(\pi(\mathsf x^2+y^2))$ and has
+$\int_\R\partial_y\mathcal P_y=0$, so that
+\[
+ |\partial_y\tilde g_0(x,y)|
+ =\Bigl|\int_\R\partial_y\mathcal P_y(\mathsf x)\bigl(g_0(x-\mathsf x)-g_0(x)\bigr)
+ d\mathsf x\Bigr|
+ \le C\int_0^\infty\frac{\min(\mathsf x,1)}{\mathsf x^2+y^2}\,d\mathsf x\le C'\log(e/y)
+\]
+for $0<y<1$. Hence on $D^+_{3/8}$ we have $|\partial_x\Im\mu|\le C$ and
+$|\nabla\Im\mu|\le C\log(e/y)$. By the Cauchy--Riemann equations
+$\mu'=\partial_y\Im\mu+i\,\partial_x\Im\mu$, which gives the bound for $\mu'$. The
+function $\partial_x\Im\mu$ is harmonic and bounded on $D^+_{3/8}$, so its gradient is
+at most $C/y$ on $D^+_{1/4}$. Since
+$\mu''=\partial_x\mu'=\partial_y(\partial_x\Im\mu)+i\,\partial_x(\partial_x\Im\mu)$, this
+gives the bound for $\mu''$.
+\end{proof}
+
+\phantomsection\label{def:rR}
+For $z,w$ in the upper half-plane let $r=|z-w|$ and $R=|z-\bar w|$. Note that
+\begin{equation}\label{eq:rR}
+ R^2=r^2+4yv,\qquad R\ge y+v,\qquad R\ge r .
+\end{equation}
+
+\begin{lemma}\label{lem:K}
+\phantomsection\label{def:K}
+In a chart,
+\[
+ G(f(z),f(w))=\log\frac{R}{r}+K(z,w),\qquad K(z,w)=y\,v\,K_0(z,w),
+\]
+\phantomsection\label{def:k}
+where $K_0$ is smooth with bounded derivatives on $D^+_{1/8}\times D^+_{1/8}$, up to the
+real axis.
+\end{lemma}
+
+\begin{proof}
+Define $K$ by the first identity. It is symmetric. Fix $w\in D^+_{1/2}$. Then
+$K(\cdot,w)$ is harmonic in $D_1^+\setminus\{w\}$ and bounded near $w$, because
+$\log|f(z)-f(w)|-\log|z-w|$ is; so the singularity is removable. Moreover $K(\cdot,w)$
+vanishes on $I_1$. On the arc $|z|=3/4$ we have $r\ge1/4$, so $\log(R/r)$ is bounded,
+and $G(f(z),f(w))$ is bounded by \eqref{eq:Gbound} and the bi-Lipschitz property. By the
+maximum principle $|K(z,w)|\le C$ for $z\in D^+_{3/4}$, $w\in D^+_{1/2}$. Reflect $K$
+oddly in $z$ across the real axis, and then, using the symmetry, oddly in $w$. We obtain
+a bounded function on $D_{1/2}\times D_{1/2}$, odd and harmonic in each variable
+separately. Interior gradient estimates in each variable show that it is continuous on
+smaller polydiscs. \phantomsection\label{def:eta0}If $\eta_0$ is a smooth radial probability density
+supported in a small disc, the mean value property applied successively in the two
+variables shows that the function equals its convolution with $\eta_0\otimes\eta_0$ on
+$D_{1/4}\times D_{1/4}$; hence it is smooth there, with bounded derivatives. Since it
+vanishes for $y=0$ and for $v=0$, we have
+$K(z,w)=y\,v\int_0^1\!\int_0^1\partial_y\partial_vK(x+i\vartheta y,u+i\vartheta' v)\,
+d\vartheta\,d\vartheta'$.
+\end{proof}
+
+\phantomsection\label{def:deps}
+We now fix finitely many charts such that the sets $f(D^+_{1/64}\cup I_{1/64})$ cover a
+neighbourhood of $\dOm$ in $\bOm$, and constants $\delta_0,\eps_0>0$, with
+$\eps_0<\delta_0$, such that any two points $p,p'$ with $d(p)<2\delta_0$,
+$d(p')<2\delta_0$ and $|p-p'|<\eps_0$ are of the form $p=f(z)$, $p'=f(w)$ with
+$z,w\in D^+_{1/32}$ for one of these charts.
+
+\phantomsection\label{def:DZ}
+For a vector field $Z$ on $\bOm$ and distinct points $p,p'\in\Om$ let
+\[
+ D_ZG(p,p')=Z(p)\cdot\nabla_1G(p,p')+Z(p')\cdot\nabla_1G(p',p),
+\]
+the rate of change of $G$ when both points move along $Z$. \phantomsection\label{def:VZ}In a chart, the
+field $Z$ is expressed by $V_Z(z)=Df(z)^{-1}Z(f(z))$, which in complex notation is
+$Z(f(z))/f'(z)$. If $Z$ is tangent to $\dOm$, the second component of $V_Z$ vanishes on
+$I_1$. A direct computation, using that the derivative of $R^2$ is that of $r^2$ plus
+$4(\dot y\,v+y\,\dot v)$, gives for every field $V$
+\begin{equation}\label{eq:identity}
+ \bigl(V(z)\cdot\nabla_z+V(w)\cdot\nabla_w\bigr)\log\frac{R}{r}
+ =\frac{2yv}{R^2}\left[\frac{V_2(z)}{y}+\frac{V_2(w)}{v}
+ -2\,\frac{(z-w)\cdot(V(z)-V(w))}{r^2}\right],
+\end{equation}
+where $V_2$ is the second component of $V$.
+
+\begin{lemma}\label{lem:elem}
+\begin{enumerate}
+ \item[(a)] In a chart, $B(f(z))=\log\bigl(2y\,|f'(z)|\bigr)+y^2K_0(z,z)$. Consequently
+ $B(p)=\log d(p)+O(1)$ and $|\nabla B(p)|\le C/d(p)$ in $\Om$.
+ \item[(b)] For all distinct $p,p'\in\Om$,
+ \[
+  G(p,p')=\log\Bigl(1+\frac{\min(d(p),d(p'))}{|p-p'|}\Bigr)+O(1),\qquad
+  |\nabla_1G(p,p')|\le\frac{C}{|p-p'|}.
+ \]
+ \item[(c)] For every $\eps>0$ there is $C_\eps$ such that if $|p-p'|\ge\eps$ and $Z$ is
+ a $C^1$ field on $\bOm$ tangent to $\dOm$, then
+ $|Z(p)\cdot\nabla_1G(p,p')|\le C_\eps\,\|Z\|_{C^1(\bOm)}\,d(p)$.
+ \item[(d)] For every such $Z$ and all distinct $p,p'\in\Om$,
+ \[
+  |D_ZG(p,p')|+|Z(p)\cdot\nabla B(p)|\le C\,\|Z\|_{C^1(\bOm)} .
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:K},
+$H(f(z),f(w))=\log R+\log\bigl(|f(z)-f(w)|/|z-w|\bigr)+K(z,w)$. Let $w\to z$. The
+consequences follow from \eqref{eq:dy} near $\dOm$, and are trivial on compact sets.
+
+(b) If $|p-p'|\ge\eps_0$ then $G$ is bounded by \eqref{eq:Gbound}, and
+$\nabla_1G(p,p')$ is bounded: away from $\dOm$ by the interior gradient estimate, and
+near $\dOm$ because $G(f(\cdot),p')$ is harmonic on a half-disc of fixed size, bounded,
+and zero on the diameter, so that odd reflection applies. If $|p-p'|<\eps_0$ and
+$d(p)\ge2\delta_0$, both points lie in a fixed compact subset of $\Om$, where $H$ has
+bounded derivatives; the same holds if $d(p')\ge2\delta_0$. In the remaining case
+$p=f(z)$, $p'=f(w)$, and we use Lemma~\ref{lem:K}. The gradient bound follows from
+$|\nabla_z\log(R/r)|\le 1/R+1/r\le2/r$. For the first formula,
+$\log(R/r)=\frac12\log(1+4yv/r^2)$, and this equals $\log(1+\min(y,v)/r)+O(1)$: if
+$\max(y,v)\le2\min(y,v)$ this is clear, and otherwise $r\ge|y-v|\ge\max(y,v)/2$, so that
+both sides are bounded. Finally use \eqref{eq:dy} and the fact that $|p-p'|$ and $r$ are comparable.
+
+(c) If $d(p)$ is bounded below this follows from the gradient bound in (b). If $p$ is
+close to $\dOm$, take a chart with $p=f(z)$, $z\in D^+_{1/32}$, and let
+$\Psi=G(f(\cdot),p')$. \phantomsection\label{def:Psi}On a half-disc centred at $x=\Re z$, of radius
+depending only on $\eps$, $\Psi$ is harmonic, bounded and zero on the diameter. By odd reflection its first
+and second derivatives are bounded on the half-disc of half the radius, and
+$\partial_x\Psi=0$ on the diameter, so that $|\partial_x\Psi(z)|\le C_\eps y$. Since the second
+component of $V_Z$ is $O(y)\,\|Z\|_{C^1}$, we get
+$Z(p)\cdot\nabla_1G(p,p')=V_Z(z)\cdot\nabla\Psi(z)=O(y)\,\|Z\|_{C^1}$. If $z$ is not close
+enough to the real axis for this, $y$ is bounded below and there is nothing to prove.
+
+(d) We may assume $\|Z\|_{C^1}\le1$. For the second term, the bound is clear on compact
+sets, and near $\dOm$ (a) gives
+\[
+ Z\cdot\nabla B=V_Z\cdot\nabla_z\bigl(\log(2y)+\log|f'|+y^2K_0(z,z)\bigr)
+ =\frac{(V_Z)_2}{y}+\Re(\mu V_Z)+O(y),
+\]
+which is bounded. For $D_ZG$: if $|p-p'|\ge\eps_0$ use (c). If $|p-p'|<\eps_0$ and both
+points are in a fixed compact set, then
+$-(p-p')\cdot(Z(p)-Z(p'))/|p-p'|^2$ is bounded, and so are the derivatives of $H$. In
+the remaining case apply \eqref{eq:identity} with $V=V_Z$. The bracket is bounded, since
+$(V_Z)_2$ vanishes on the real axis and $V_Z$ is Lipschitz, and $yv/R^2\le1/4$. The term
+$yvK_0$ contributes $O(yv)$.
+\end{proof}
+
+\section{The corrected distance and the two-point estimate}\label{sec:q}
+
+\subsection{The corrected distance}\label{ssec:q}
+We first recall the structure of a collar of the boundary. Let \phantomsection\label{def:tn}
+$\mathsf s\mapsto\mathsf p(\mathsf s)$ parametrise \phantomsection\label{def:collar}a component of $\dOm$ by arclength,
+with $\Om$ on the left, and let $\mathbf t=\mathsf p'$ be the unit tangent and
+$\mathbf n=J\mathbf t$ the inward unit normal, so that $\mathbf n'=-\kappa\,\mathbf t$.
+The map $(\mathsf s,d)\mapsto\mathsf p(\mathsf s)+d\,\mathbf n(\mathsf s)$ is of class
+$C^{1,1}$ and has Jacobian determinant $1-\kappa d$. By the inverse function theorem and
+compactness there is $\delta_1>0$ such that every $p\in\Om$ with $d(p)<\delta_1$ has a
+unique nearest boundary point $\pi(p)$, that $p=\pi(p)+d(p)\,\mathbf n$, and that
+$\pi$ and $d$ are obtained by inverting this map. Differentiating
+$p=\mathsf p(\mathsf s)+d\,\mathbf n(\mathsf s)$ gives $\nabla d=\mathbf n$ and
+$\nabla\mathsf s=\mathbf t/(1-\kappa d)$, where $\kappa$, $\mathbf t$, $\mathbf n$ are
+taken at $\pi(p)$. Hence $d$ is of class $C^{2,1}$ and
+\begin{equation}\label{eq:D2d}
+ D^2d=-\frac{\kappa(\pi p)}{1-\kappa(\pi p)\,d(p)}\;\mathbf t\otimes\mathbf t .
+\end{equation}
+We need an extension $k$ of the curvature into this collar with controlled derivatives.
+\phantomsection\label{def:ext}Let $\kappa_1$ be a Lipschitz extension to $\R^2$ of
+the function $\kappa$ on $\dOm$, let $\eta\ge0$ be a smooth function of integral $1$
+supported in the unit disc, and let
+\[
+ \tilde k(p,\mathsf r)=\int_{\R^2}\eta(\mathsf x)\,\kappa_1(p-\mathsf r\,\mathsf x)
+ \,d\mathsf x,\qquad k(p)=\tilde k(p,d(p)).
+\]
+
+\begin{lemma}\label{lem:k}
+For $0<d(p)<\delta_1$,
+\[
+ |k(p)-\kappa(\pi p)|\le Cd(p),\quad |Dk|\le C,\quad |D^2k|\le C/d,\quad
+ |D^3k|\le C/d^2,
+\]
+the last bound holding almost everywhere.
+\end{lemma}
+
+\begin{proof}
+The first bound holds because
+$|\tilde k(p,\mathsf r)-\kappa_1(p)|\le C\mathsf r$ and $|p-\pi p|=d(p)$. For
+$\mathsf r>0$ write $\tilde k$ as an integral of $\kappa_1$ against the kernel
+$\mathsf r^{-2}\eta((p-\cdot)/\mathsf r)$. A derivative of order $j\ge1$ in
+$(p,\mathsf r)$ of this kernel has integral zero, $L^1$ norm at most $C\mathsf r^{-j}$,
+and support in the disc of radius $\mathsf r$ about $p$. Subtracting the constant
+$\kappa_1(p)$ we find $|D^j\tilde k|\le C\mathsf r^{1-j}$ for $j=1,2,3$. The bounds for $k$ follow by the chain
+rule, since $d$ has bounded derivatives up to order three in the collar (the third ones
+almost everywhere).
+\end{proof}
+
+\phantomsection\label{def:qW}
+We may assume that $\delta_1\sup|k|<1$. Choose a smooth function $\chi_1$ on
+$[0,\infty)$ with $0\le\chi_1\le1$, $\chi_1=1$ on $[0,\delta_1/2]$ and $\chi_1=0$ on
+$[3\delta_1/4,\infty)$, and set
+\[
+ q=\chi_1(d)\Bigl(d-\tfrac12k\,d^2\Bigr)+\bigl(1-\chi_1(d)\bigr)\delta_1,
+ \qquad W=J\nabla q .
+\]
+Then $q>0$ in $\Om$, $C^{-1}d\le q\le Cd$, $q=d-\frac12kd^2$ where $d\le\delta_1/2$, and
+$W=0$ where $d\ge\delta_1$. In the unit disc one may take $k=1$, and then $q=(1-|p|^2)/2$
+near the boundary. We call $q$ the corrected distance.
+
+\begin{lemma}\label{lem:E}
+\phantomsection\label{def:E}
+The function $q$ belongs to $C^{2,1}(\bOm)$ and vanishes on $\dOm$, so that $W$ is a
+$C^{1,1}$ field tangent to $\dOm$. For $d<\delta_1/2$ the matrix $E=D^2q+k\,\mathrm{Id}$
+satisfies
+\[
+ |E|\le Cd,\qquad |DE|\le C .
+\]
+\end{lemma}
+
+\begin{proof}
+With $\mathbf n=\nabla d$ we find, for $d<\delta_1/2$,
+\[
+ D^2q=(1-kd)\,D^2d-k\,\mathbf n\otimes\mathbf n
+ -d\,(\mathbf n\otimes\nabla k+\nabla k\otimes\mathbf n)
+ -\tfrac12d^2D^2k .
+\]
+By \eqref{eq:D2d} and $\mathrm{Id}=\mathbf n\otimes\mathbf n+\mathbf t\otimes\mathbf t$,
+\[
+ E=\Bigl(k-\kappa(\pi p)\,\frac{1-kd}{1-\kappa(\pi p)d}\Bigr)\mathbf t\otimes\mathbf t
+ -d\,(\mathbf n\otimes\nabla k+\nabla k\otimes\mathbf n)-\tfrac12d^2D^2k .
+\]
+By Lemma~\ref{lem:k} every term on the right has a bounded derivative, and every term
+tends to zero at $\dOm$. Hence $|DE|\le C$, and, integrating along the normal, $|E|\le Cd$.
+Since $k$ is Lipschitz, $D^2q=-k\,\mathrm{Id}+E$ is Lipschitz up to the boundary. The rest
+is clear.
+\end{proof}
+
+\subsection{The two-point estimate}\label{ssec:two}
+
+\begin{proposition}\label{prop:two}
+There is $C$ such that for all distinct $p,p'\in\Om$
+\[
+ |W(p)\cdot\nabla B(p)|\le C\,d(p),\qquad |D_WG(p,p')|\le C\,\bigl(d(p)+d(p')\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Both left-hand sides are bounded by Lemma~\ref{lem:elem}(d), so only points near $\dOm$
+matter. We may assume that the charts have $f(D_1^+)\subset\{d<\delta_1/2\}$, and that
+$\delta_0<\delta_1/4$.
+
+\smallskip
+\emph{The field in a chart.} \phantomsection\label{def:V}Let $V=V_W$, so $V(z)=W(f(z))/f'(z)$; it is real on
+the real axis. By Lemma~\ref{lem:E} the derivative of $W$ acts on a vector $\mathsf h$ by
+\phantomsection\label{def:hv}$DW\,\mathsf h=-ik\,\mathsf h+JE\mathsf h$. Differentiating $W(f(z))/f'(z)$ we therefore find
+\phantomsection\label{def:gamma}%
+\begin{equation}\label{eq:DV}
+ DV(z)\,\mathsf h=\gamma(z)\,\mathsf h+\mathcal E(z)\mathsf h,\qquad
+ \gamma=-\bigl(\mu V+i\,k\circ f\bigr),
+\end{equation}
+where the products $\gamma\mathsf h$, $\mu V$ are complex products and
+$\mathcal E\mathsf h=JE(f(z))[f'\mathsf h]/f'$. We have $|\mathcal E|\le Cy$ and
+$|D\mathcal E|\le C$. \phantomsection\label{def:phi}Let
+\[
+ \phi=\Re\gamma=-\Re(\mu V).
+\]
+We claim that on $D^+_{1/8}$
+\begin{equation}\label{eq:phi}
+ |\partial_y\phi|\le C,\qquad |D^2\phi|\le C/y\quad\text{almost everywhere.}
+\end{equation}
+The fields $V$ and $DV$ are bounded, and $V_2=O(y)$. Now
+$\partial_y(\mu V)=i\mu'V+\mu\,\partial_yV$, and
+\[
+ \Re(i\mu'V)=-\Im\mu'\,V_1-\Re\mu'\,V_2 .
+\]
+Here $\Im\mu'=\partial_x\Im\mu$ is bounded and $\Re\mu'\,V_2=O(y\log(e/y))$ by
+Lemma~\ref{lem:mu}. This gives the first bound. For the second bound, the second derivatives of $\mu V$ involve
+$\mu''V$, $\mu'DV$ and $\mu D^2V$. By \eqref{eq:DV}, $D^2V$ involves $\mu'V$, $\mu DV$,
+$D(k\circ f)$ and $D\mathcal E$, so that $|D^2V|\le C\log(e/y)$. With $|\mu''|\le C/y$
+this proves \eqref{eq:phi}.
+
+\smallskip
+\emph{The Robin function.} Let $p=f(z)$ with $z\in D^+_{1/32}$. By
+Lemma~\ref{lem:elem}(a), and since the derivative of $\log|f'|$ along $V$ is
+$\Re(\mu V)=-\phi$,
+\[
+ W(p)\cdot\nabla B(p)=\frac{V_2(z)}{y}-\phi(z)+O(y).
+\]
+Now $V_2=0$ on the real axis, and by \eqref{eq:DV}
+$\partial_yV_2=\Im(\gamma i)+O(y)=\phi+O(y)$. Since $\phi$ is Lipschitz in $y$ by
+\eqref{eq:phi}, integration gives $V_2(z)=y\,\phi(z)+O(y^2)$. This proves the first
+estimate.
+
+\smallskip
+\emph{The Green function.} If $|p-p'|\ge\eps_0$ apply Lemma~\ref{lem:elem}(c) to each of
+the two terms. If $|p-p'|<\eps_0$ and one of $d(p),d(p')$ is at least $2\delta_0$, the
+right-hand side is bounded below and there is nothing to prove. It remains to treat
+$p=f(z)$, $p'=f(w)$ with $z\ne w$ in $D^+_{1/32}$. By Lemma~\ref{lem:K},
+\[
+ D_WG(p,p')=\bigl(V(z)\cdot\nabla_z+V(w)\cdot\nabla_w\bigr)
+ \Bigl[\log\frac{R}{r}+y\,v\,K_0(z,w)\Bigr],
+\]
+and the second term contributes $O(yv)$. For the first we use \eqref{eq:identity} and
+estimate its bracket. \phantomsection\label{def:n}Let $\unit=(z-w)/r$ and
+$z_\vartheta=w+\vartheta(z-w)$. Then, by \eqref{eq:DV} and since
+$\unit\cdot(\gamma\unit)=\Re\gamma$,
+\[
+ \frac{(z-w)\cdot(V(z)-V(w))}{r^2}
+ =\int_0^1\unit\cdot DV(z_\vartheta)\,\unit\,d\vartheta
+ =\int_0^1\phi(z_\vartheta)\,d\vartheta+O(y+v).
+\]
+Also $V_2(z)/y=\phi(z)+O(y)$ and $V_2(w)/v=\phi(w)+O(v)$, as shown above. So the bracket
+in \eqref{eq:identity} equals
+\[
+ \phi(z)+\phi(w)-2\int_0^1\phi(z_\vartheta)\,d\vartheta+O(y+v),
+\]
+the error of the trapezoidal rule for $\phi$ on the segment $[w,z]$. We have
+$r<1/16$. \phantomsection\label{def:Fl}Set $F(\vartheta)=\phi(z_\vartheta+ir)$; the lifted segment
+lies in $D^+_{1/8}$. By the first bound in \eqref{eq:phi},
+$F(\vartheta)=\phi(z_\vartheta)+O(r)$. On the lifted segment the height is at least
+$r$, so the second bound shows that $F'$ is Lipschitz with constant at most
+$Cr^2/r=Cr$. Therefore
+\[
+ \Bigl|F(0)+F(1)-2\int_0^1F\,d\vartheta\Bigr|
+ =\Bigl|\int_0^1\vartheta(1-\vartheta)\,F''(\vartheta)\,d\vartheta\Bigr|\le Cr .
+\]
+Hence the bracket is $O(r+y+v)=O(R)$ by \eqref{eq:rR}, and the right-hand side of
+\eqref{eq:identity} is
+\[
+ O\Bigl(\frac{yv}{R}\Bigr)=O\Bigl(\frac{yv}{y+v}\Bigr)=O\bigl(\min(y,v)\bigr).
+\]
+Together with \eqref{eq:dy} this proves the proposition.
+\end{proof}
+
+\section{Vortices near the boundary; the same sign}\label{sec:wall}
+
+Throughout this section $N$ and the strengths are arbitrary unless stated otherwise,
+\textup{(U1)--(U3)} hold, \phantomsection\label{def:T}$T\in\Tm$ is a positive time, and $X$ is a solution of
+\eqref{eq:sys} on $[0,T)$. We abbreviate $U(t,X(t),\cdot)$ to $U$.
+
+If $\psi$ is a $C^2$ function with compact support in $\Om$, or $\psi=q$, and
+\phantomsection\label{def:Zpsi}$Z=J\nabla\psi$, then, since
+$\nabla\psi\cdot J\mathsf h=-Z\cdot\mathsf h$ for every vector $\mathsf h$,
+\[
+ \frac{d}{dt}\psi(X_i)=-\sum_{j\ne i}a_j\,Z(X_i)\cdot\nabla_1G(X_i,X_j)
+ -\tfrac12a_i\,Z(X_i)\cdot\nabla B(X_i)+\nabla\psi(X_i)\cdot U(X_i).
+\]
+Multiplying by $a_i$ and summing over all $i$, the two terms of each pair combine:
+\begin{equation}\label{eq:sum}
+ \frac{d}{dt}\sum_ia_i\,\psi(X_i)=-\sum_{i<j}a_ia_j\,D_ZG(X_i,X_j)
+ -\sum_i\frac{a_i^2}{2}\,Z(X_i)\cdot\nabla B(X_i)+\sum_ia_i\,\nabla\psi(X_i)\cdot U(X_i).
+\end{equation}
+
+\subsection{A weak limit}
+
+\begin{lemma}\label{lem:measure}
+\phantomsection\label{def:meas}
+There is a finite signed sum of point masses $\meas$ in $\Om$ such that
+$\sum_ia_i\psi(X_i(t))\to\int\psi\,d\meas$ as $t\to T$ for every
+$\psi\in C^2_c(\Om)$. If $t_n\to T$ and $X(t_n)\to\Xi\in\bOm^N$, then
+\[
+ \meas=\sum_{i:\,\Xi_i\in\Om}a_i\,\boldsymbol\delta_{\Xi_i},
+\]
+\phantomsection\label{def:Xi}where $\boldsymbol\delta_{\Xi_i}$ is the unit mass at $\Xi_i$.
+\end{lemma}
+
+\begin{proof}
+The right-hand side of \eqref{eq:sum} is bounded on $[0,T)$ by
+Lemma~\ref{lem:elem}(d), applied to $Z=J\nabla\psi$, and by (U2). Hence
+$\sum_ia_i\psi(X_i(t))$ has a limit. Evaluating it along $t_n$ gives the formula for any
+limit configuration $\Xi$, and such configurations exist.
+\end{proof}
+
+\subsection{The energy}
+\phantomsection\label{def:Ham}
+Let
+\[
+ \Ham=\sum_{i<j}a_ia_j\,G(X_i,X_j)+\tfrac12\sum_ia_i^2\,B(X_i).
+\]
+
+\begin{lemma}\label{lem:energy}
+The energy $\Ham(t)$ is bounded on $[0,T)$.
+\end{lemma}
+
+\begin{proof}
+The system \eqref{eq:sys} reads $\dot X_i=a_i^{-1}J\nabla_i\Ham+U(X_i)$, where $\nabla_i$
+is the gradient with respect to the position of the $i$-th vortex. Hence
+\[
+ \frac{d\Ham}{dt}=\sum_i\nabla_i\Ham\cdot U(X_i)
+ =\sum_{i<j}a_ia_j\,D_UG(X_i,X_j)+\tfrac12\sum_ia_i^2\,U(X_i)\cdot\nabla B(X_i),
+\]
+which is bounded by Lemma~\ref{lem:elem}(d). It matters here that the same field acts on
+all vortices.
+\end{proof}
+
+\subsection{Sets of vortices reaching the boundary}
+
+\begin{lemma}\label{lem:wallset}
+Suppose that there is a nonempty set $\mathcal A$ of indices such that $d(X_i(t))\to0$ as
+$t\to T$ for $i\in\mathcal A$, while $\liminf_{t\to T}d(X_j(t))>0$ for
+$j\notin\mathcal A$. Then the strengths $a_i$, $i\in\mathcal A$, do not all have the same
+sign.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:QS}
+Suppose they do, and let $S=\sum_{i\in\mathcal A}|a_i|\,q(X_i)$. Then $S>0$ and
+$S(t)\to0$. For $t$ close to $T$ the vortices in $\mathcal A$ are close to $\dOm$ and at a
+distance at least $\eps>0$ from the others. Up to the sign common to the $a_i$,
+\[
+\begin{aligned}
+ \dot S=&-\sum_{\substack{i<j\\ i,j\in\mathcal A}}a_ia_j\,D_WG(X_i,X_j)
+ -\sum_{i\in\mathcal A,\;j\notin\mathcal A}a_ia_j\,W(X_i)\cdot\nabla_1G(X_i,X_j)\\
+ &-\sum_{i\in\mathcal A}\frac{a_i^2}{2}\,W(X_i)\cdot\nabla B(X_i)
+ +\sum_{i\in\mathcal A}a_i\,\nabla q(X_i)\cdot U(X_i).
+\end{aligned}
+\]
+The first and third sums are $O(S)$ by Proposition~\ref{prop:two}, and the second by
+Lemma~\ref{lem:elem}(c). The function $\nabla q\cdot U$ is Lipschitz and vanishes on
+$\dOm$, because $\nabla q$ is normal and $U$ is tangent there; hence the last sum is
+$O(S)$ too. So $|\dot S|\le CS$ near $T$, say for $t\ge t_1$, and therefore
+$S(t)\ge S(t_1)\,e^{-C(T-t_1)}$, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:same}}
+
+\begin{proof}
+Suppose that the maximal forward solution is defined on $[0,T)$ only, with
+$T<\sup\Tm$. All strengths have the same sign, so in Lemma~\ref{lem:measure} no cancellation
+occurs: every point $\Xi_i\in\Om$ of every limit configuration is an atom of $\meas$, and
+$\meas$ has finitely many atoms. Hence the set of limit points of $X_i(t)$ as $t\to T$,
+which is connected and compact, is contained in the union of $\dOm$ and a finite subset
+of $\Om$. So either $X_i(t)$ converges to a point of $\Om$, or $d(X_i(t))\to0$. By
+Lemma~\ref{lem:wallset} the second case occurs for no $i$. Thus the positions remain in a
+compact subset of $\Om$. There $B$ is bounded, and Lemma~\ref{lem:energy}, together with
+$a_ia_j>0$ and $G\ge0$, shows that every $G(X_i,X_j)$ is bounded. Hence the mutual
+distances are bounded below, and $X$ stays in a compact subset of $\Conf$. This
+contradicts maximality.
+
+\phantomsection\label{def:rev}For negative times, $\tilde X(t)=X(-t)$ solves a system of the form
+\eqref{eq:sys} with strengths $-a_i$ and external field $-U(-t,Y,p)$, to which the same
+argument applies. The last assertion follows by compactness.
+\end{proof}
+
+\section{Three vortices: the boundary}\label{sec:three}
+
+We prove part (i) of Theorem~\ref{thm:three}. By Theorem~\ref{thm:same} we may assume
+that the signs are mixed. \phantomsection\label{def:abc}Renumbering the vortices,
+\[
+ a_1=\sigma a,\quad a_2=\sigma b,\quad a_3=-\sigma c,\qquad a,b,c>0,\ \sigma\in\{1,-1\},
+\]
+\phantomsection\label{def:A}and we put $A=a+b$. In this section $X$ is a solution on $[0,T)$, $T\in\Tm$,
+and we assume that
+\begin{equation}\label{eq:contra}
+ \liminf_{t\to T}\,d(X_i(t))=0\quad\text{for some }i ,
+\end{equation}
+in order to reach a contradiction. \phantomsection\label{def:pair}Set
+\[
+ \rho=|X_1-X_2|,\qquad P=\frac{aX_1+bX_2}{A},\qquad d_i=d(X_i).
+\]
+
+\subsection{The two vortices of the same sign}
+
+\begin{lemma}\label{lem:tight}
+If $\min_id_i(t_n)\to0$ along a sequence $t_n\to T$, then
+$\rho/\min(d_1,d_2)\to0$ along it; in particular $\rho\to0$.
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+ \Ham=ab\,G(X_1,X_2)-ac\,G(X_1,X_3)-bc\,G(X_2,X_3)
+ +\tfrac12\bigl(a^2B(X_1)+b^2B(X_2)+c^2B(X_3)\bigr).
+\]
+Here $G\ge0$, $B$ is bounded above, and one of the values of $B$ tends to $-\infty$.
+Since $\Ham$ is bounded (Lemma~\ref{lem:energy}), $G(X_1,X_2)\to\infty$. Now use
+Lemma~\ref{lem:elem}(b).
+\end{proof}
+
+When $\rho<\min(d_1,d_2)/2$ the segment $[X_1,X_2]$ lies in $\Om$, hence $P\in\Om$.
+\phantomsection\label{def:delta}In this case let
+\[
+ \delta=d(P),\qquad s=|P-X_3|,\qquad m=\min(\delta,d_3,s),
+\]
+\phantomsection\label{def:expo}and let
+\[
+ \beta_1=\frac{A^2}{2ab},\qquad\beta_2=\frac{c^2}{2ab},\qquad\beta_3=\frac{Ac}{ab}.
+\]
+Note that $\beta_1\ge2$.
+
+\begin{lemma}\label{lem:expo}
+There are $\eps_1>0$ and $C$ such that, whenever $\rho\le\eps_1\min(d_1,d_2)$,
+\[
+ \rho\le C\,\delta^{\beta_1}d_3^{\beta_2}\,
+ \min\Bigl(1,\frac{s+\rho}{\delta}\Bigr)^{\beta_3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Here $d_1,d_2=\delta\,(1+O(\eps_1))$ and, by Lemma~\ref{lem:elem}(b),
+$G(X_1,X_2)=\log(\delta/\rho)+O(1)$. Inserting this and Lemma~\ref{lem:elem}(a) into the
+bounded quantity $\Ham$ gives
+\[
+ ab\log\frac{\delta}{\rho}+\frac{a^2+b^2}{2}\log\delta+\frac{c^2}{2}\log d_3
+ =ac\,G(X_1,X_3)+bc\,G(X_2,X_3)+O(1).
+\]
+Dividing by $ab$ and using $1+(a^2+b^2)/(2ab)=\beta_1$,
+\[
+ \log\rho=\beta_1\log\delta+\beta_2\log d_3
+ -\frac{ac\,G(X_1,X_3)+bc\,G(X_2,X_3)}{ab}+O(1).
+\]
+Since $G\ge0$, this gives the bound without the last factor. If $s+\rho<\delta/2$, then
+$|X_i-X_3|\le s+\rho$ for $i=1,2$ and $d_3\ge\delta/2$, so that
+$G(X_i,X_3)\ge\log\bigl(\delta/(s+\rho)\bigr)-C$ by Lemma~\ref{lem:elem}(b). This gives the
+last factor. If $s+\rho\ge\delta/2$, the last factor is bounded below.
+\end{proof}
+
+\phantomsection\label{def:Kfun}
+We now replace the pair by one vortex of strength $\sigma A$ at $P$. The corresponding
+energy of two vortices is
+\[
+ \mathcal K(P,X_3)=\tfrac12A^2B(P)+\tfrac12c^2B(X_3)-Ac\,G(P,X_3).
+\]
+
+\begin{lemma}\label{lem:reduced}
+If $\rho\le\eps_1\min(d_1,d_2)$, $s>0$ and $\rho\le m/8$, then
+\[
+ \Bigl|\frac{d}{dt}\,\mathcal K(P,X_3)\Bigr|\le C\Bigl(1+\frac{\rho^2}{m^4}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Derivative bounds.} Let $\mathsf B_P$ and $\mathsf B_3$ be the discs of radius
+$m/4$ about $P$ and $X_3$. \phantomsection\label{def:discs}We claim that for $j=1,2,3$ the derivatives of
+order $j$ of $H$ on $\mathsf B_P\times\mathsf B_P$, and of $G$ on
+$\mathsf B_P\times\mathsf B_3$, are $O(m^{-j})$. Take first the discs of radius $3m/8$.
+The distance between the two is at least $m/4$, so $|\nabla_1G|\le C/m$ there, in either
+order of the arguments, by Lemma~\ref{lem:elem}(b). The components of the gradient of
+$G$ are harmonic in each variable, hence harmonic on the product, and interior estimates
+give the claim for $G$. For $H$, let $p,p'$ be in the disc of radius $3m/8$ about $P$.
+Both are at distance at least $5m/8$ from $\dOm$. Since
+$\nabla_1H(p,p')=\nabla_1G(p,p')+(p-p')/|p-p'|^2$, Lemma~\ref{lem:elem}(b) gives
+$\nabla_1H(p,p')=O(1/m)$ whenever $|p-p'|\ge m/8$, wherever $p$ lies. The function
+$\nabla_1H(\cdot,p')$ is harmonic in the disc of radius $m/8$ about $p'$, which lies in
+$\Om$, so the maximum principle extends the bound to $|p-p'|<m/8$. By the symmetry of $H$
+and interior estimates on the product, as for $G$, the claim follows.
+
+\smallskip
+\emph{The velocities.} Apart from $U$, the factor $\sigma J$ and the weights, the
+velocities are as follows. Put $b_1=a$, $b_2=b$. \phantomsection\label{def:bi}In
+$b_1\dot X_1+b_2\dot X_2$ the singular parts of the interaction between the two vortices
+cancel, and using $\nabla B(p)=2\nabla_1H(p,p)$ we get
+\[
+\begin{aligned}
+ A\dot P&=\sigma J\Bigl[\sum_{i,j\le2}b_ib_j\,\nabla_1H(X_i,X_j)
+ -c\sum_{i\le2}b_i\,\nabla_1G(X_i,X_3)\Bigr]+\sum_{i\le2}b_i\,U(X_i),\\
+ \dot X_3&=\sigma J\Bigl[\sum_{i\le2}b_i\,\nabla_1G(X_3,X_i)
+ -\tfrac c2\,\nabla B(X_3)\Bigr]+U(X_3).
+\end{aligned}
+\]
+Now replace every $X_i$, $i=1,2$, by $P$ in the brackets. Since
+$\sum_{i\le2}b_i(X_i-P)=0$, the terms of first order in the Taylor expansions cancel, in
+each slot separately, and since $|X_i-P|\le\rho$ the error is $O(\rho^2/m^3)$. The
+brackets with $P$ are
+\[
+ \tfrac12A^2\nabla B(P)-Ac\,\nabla_1G(P,X_3)=\nabla_P\mathcal K,\qquad
+ A\,\nabla_1G(X_3,P)-\tfrac c2\nabla B(X_3)=-\frac1c\,\nabla_{X_3}\mathcal K .
+\]
+Hence
+\[
+ \dot P=\sigma J\,\frac{\nabla_P\mathcal K}{A}+O\Bigl(\frac{\rho^2}{m^3}\Bigr)
+ +\sum_{i\le2}\frac{b_i}{A}\,U(X_i),\qquad
+ \dot X_3=-\sigma J\,\frac{\nabla_{X_3}\mathcal K}{c}
+ +O\Bigl(\frac{\rho^2}{m^3}\Bigr)+U(X_3).
+\]
+In $\dot{\mathcal K}=\nabla_P\mathcal K\cdot\dot P+\nabla_{X_3}\mathcal K\cdot\dot X_3$ the
+leading terms vanish, because a vector is orthogonal to its image under $J$. By
+Lemma~\ref{lem:elem} we have $|\nabla\mathcal K|\le C/m$, so the Taylor errors contribute
+$O(\rho^2/m^4)$. In the terms with $U$, we replace $U(X_i)$ by $U(P)$ at a cost
+$(C/m)\,M\rho=O(1)$. What is left is
+\[
+ \nabla_P\mathcal K\cdot U(P)+\nabla_{X_3}\mathcal K\cdot U(X_3)
+ =\tfrac12A^2\,U(P)\cdot\nabla B(P)+\tfrac12c^2\,U(X_3)\cdot\nabla B(X_3)
+ -Ac\,D_UG(P,X_3),
+\]
+which is bounded by Lemma~\ref{lem:elem}(d).
+\end{proof}
+
+\subsection{Three cases}
+
+By Lemma~\ref{lem:tight}, a limit configuration $\Xi$ which touches $\dOm$ has
+$\Xi_1=\Xi_2$. So exactly one of the following holds for it: the third vortex alone is on
+$\dOm$; the first two are on $\dOm$ and the third is not; all three are on $\dOm$. By
+\eqref{eq:contra} there is such a $\Xi$. According to Lemma~\ref{lem:measure} the total
+mass of $\meas$ is then $\sigma A$, $-\sigma c$ or $0$, respectively. A limit
+configuration with all three points in $\Om$ would give the total mass $\sigma(A-c)$.
+
+\smallskip
+\emph{Case 1: the total mass of $\meas$ is $\sigma A$ or $-\sigma c$.} These numbers
+differ from each other, from $0$ and from $\sigma(A-c)$. Hence all limit configurations
+are of one and the same type. In the first case $d_3\to0$ while $d_1,d_2$ stay away from
+$0$; in the second, $d_1,d_2\to0$ while $d_3$ stays away from $0$. In both,
+Lemma~\ref{lem:wallset} is contradicted, with $\mathcal A=\{3\}$ and
+$\mathcal A=\{1,2\}$.
+
+\smallskip
+\emph{Case 2: the total mass is $0$ and $c=A$.} Then $\meas=0$. A limit configuration has
+either all points on $\dOm$, or all points in $\Om$ with
+$a\boldsymbol\delta_{\Xi_1}+b\boldsymbol\delta_{\Xi_2}-c\boldsymbol\delta_{\Xi_3}=0$, which forces
+$\Xi_1=\Xi_2=\Xi_3$. In both situations $\rho/\min(d_1,d_2)\to0$ along the corresponding
+sequence, by Lemma~\ref{lem:tight} in the first. Hence $\rho/\min(d_1,d_2)\to0$ as
+$t\to T$. Now $\beta_2=\beta_1\ge2$ and $\beta_3=2\beta_1\ge4$, so
+Lemma~\ref{lem:expo} gives, near $T$, $\rho\le C\delta^2$ and $\rho\le Cd_3^2$. It also
+gives $\rho\le C(s+\rho)^2$: if $s+\rho<\delta/2$ this follows because
+$\delta^{\beta_1}\bigl((s+\rho)/\delta\bigr)^{\beta_3}\le C(s+\rho)^2$, and if
+$s+\rho\ge\delta/2$ because $\rho\le C\delta^2\le4C(s+\rho)^2$. Since $\rho\to0$, we can
+absorb $\rho^2$ and obtain $\rho\le Cs^2$. Altogether
+\[
+ \rho\le C\,m^2 .
+\]
+In particular $s>0$, $\rho/m\to0$, and Lemma~\ref{lem:reduced} shows that
+$d\mathcal K/dt$ is bounded near $T$. So $\mathcal K$ is bounded near $T$. But
+along a sequence whose limit configuration lies on $\dOm$ we have $\delta,d_3\to0$, and
+$\mathcal K\le\frac12A^2B(P)+\frac12c^2B(X_3)\to-\infty$. This is a contradiction.
+
+\smallskip
+\emph{Case 3: the total mass is $0$ and $c\ne A$.} Now no limit configuration lies in
+$\Om^3$, and by the total mass none has only some of its points on $\dOm$. Hence
+$d_i\to0$ for all $i$, and $\rho/\min(d_1,d_2)\to0$ by Lemma~\ref{lem:tight}.
+\phantomsection\label{def:Lam}Put
+\[
+ \dmax=\max_id_i,\qquad\Lambda=a\,q(X_1)+b\,q(X_2)-c\,q(X_3).
+\]
+Since $\Lambda=\sigma\sum_ia_iq(X_i)$, the identity \eqref{eq:sum} with $\psi=q$,
+Proposition~\ref{prop:two}, and (U2), (U3) as in the proof of Lemma~\ref{lem:wallset}
+give $|\dot\Lambda|\le C\dmax$. No sign condition is needed here. Since $\Lambda\to0$,
+\begin{equation}\label{eq:Lam}
+ |\Lambda(t)|\le C\,(T-t)\,\sup_{[t,T)}\dmax .
+\end{equation}
+On the other hand $q=d+O(d^2)$, $d_1,d_2=\delta+O(\rho)$ and $\rho=o(\dmax)$, so that
+\begin{equation}\label{eq:Lam2}
+ \Lambda=A\,\delta-c\,d_3+o(\dmax),\qquad\max(\delta,d_3)=\dmax+o(\dmax).
+\end{equation}
+\phantomsection\label{def:records}Fix $Q>1$. Since $\dmax>0$ on $[0,T)$ and $\dmax\to0$, there are times
+$t_n\to T$ with $\dmax(t_n)=\sup_{[t_n,T)}\dmax$. Let $t_n'$ be the first time after
+$t_n$ at which $\dmax(t_n')=\dmax(t_n)/Q$. On $[t_n,t_n']$ we have
+$\sup_{[t,T)}\dmax\le\dmax(t_n)\le Q\,\dmax(t)$, so that \eqref{eq:Lam} gives
+\[
+ \frac{|\Lambda(t)|}{\dmax(t)}\le CQ\,(T-t_n)\to0 .
+\]
+\phantomsection\label{def:uv}By \eqref{eq:Lam2}, $(\delta/\dmax,\,d_3/\dmax)$ tends, uniformly on these
+intervals, to the pair $(\lambda_1,\lambda_2)$ determined by
+$\max(\lambda_1,\lambda_2)=1$ and $A\lambda_1=c\lambda_2$. The two numbers are positive
+and, since $c\ne A$, different. \phantomsection\label{def:c0}Let
+$c_0=\frac12\min(\lambda_1,\lambda_2,|\lambda_1-\lambda_2|)$. As
+$s=|P-X_3|\ge|\delta-d_3|$, we get $m\ge c_0\,\dmax$ on $[t_n,t_n']$ for large $n$; here
+$c_0$ does not depend on $Q$. Lemma~\ref{lem:expo} gives
+$\rho\le C\,\dmax^{\beta_1+\beta_2}$ with $\beta_1+\beta_2>2$. Hence $\rho\le m/8$ and
+$\rho^2/m^4$ is bounded, and by Lemma~\ref{lem:reduced} $d\mathcal K/dt$ is bounded on
+these intervals. Moreover $G(P,X_3)$ is bounded there by Lemma~\ref{lem:elem}(b), since
+$\min(\delta,d_3)/s\le2/c_0$, and $\delta,d_3$ lie between $c_0\dmax$ and $2\dmax$.
+Consequently \phantomsection\label{def:betaK}
+\[
+ |\mathcal K-\beta\log\dmax|\le C_1,\qquad\beta=\tfrac12(A^2+c^2),
+\]
+where $C_1$ does not depend on $Q$ or $n$ (for $n$ large). Now choose $Q$ with
+$\beta\log Q>2C_1+1$. Then $|\mathcal K(t_n)-\mathcal K(t_n')|>1$ for large $n$, while the
+bound on the derivative gives
+$|\mathcal K(t_n)-\mathcal K(t_n')|\le C(t_n'-t_n)\to0$. This contradiction concludes
+Case~3 and the proof of part~(i).\qed
+
+\section{Three vortices: the interior}\label{sec:interior}
+
+We prove parts (ii) and (iii) of Theorem~\ref{thm:three}. The case of strengths of the same sign being covered
+by Theorem~\ref{thm:same}, let the strengths be as in Section~\ref{sec:three}. Let $X$ be
+a solution on $[0,T)$, $T\in\Tm$, which does not extend beyond $T$. By part~(i) all
+positions lie in a compact set $\mathcal Z\subset\Om$. \phantomsection\label{def:h}Put
+\[
+ \ell_{ij}=|X_i-X_j|,\qquad h=\max_{i<j}\ell_{ij}.
+\]
+
+\subsection{All three vortices come together}
+Since $X$ leaves every compact subset of $\mathcal C_3$, there is a sequence $t_n\to T$
+along which some $\ell_{ij}$ tends to zero. On $\mathcal Z$ the function $B$ and the
+regular part $H$ are bounded, so Lemma~\ref{lem:energy} gives
+\begin{equation}\label{eq:loge}
+ \sum_{i<j}a_ia_j\log\ell_{ij}=O(1).
+\end{equation}
+Hence it is impossible that exactly one of the three distances tends to zero along a
+sequence, and by the triangle inequality it is impossible that exactly two do. So all
+three tend to zero along a subsequence of $t_n$, with the positions converging to a point
+$\Xi_*$. By Lemma~\ref{lem:measure},
+$\meas=(a_1+a_2+a_3)\,\boldsymbol\delta_{\Xi_*}$. Consider any limit configuration
+$\Xi\in\mathcal Z^3$. If its three points were distinct, then
+$\sum_ia_i\boldsymbol\delta_{\Xi_i}$
+would have three atoms, which is not the case for $\meas$. And exactly two of them cannot
+coincide, by \eqref{eq:loge}. Therefore $h(t)\to0$ as $t\to T$. If moreover
+$a_1+a_2+a_3\ne0$, then $\meas\ne0$ determines $\Xi_*$, and all $X_i(t)$ converge to it.
+
+\subsection{The case \texorpdfstring{$\Theta\ne0$}{Theta nonzero}}
+\phantomsection\label{def:moment}Let
+\[
+ \mathfrak M=\sum_{i<j}a_ia_j\,\ell_{ij}^2
+ =\Bigl(\sum_ia_i\Bigr)\Bigl(\sum_ia_i|X_i|^2\Bigr)-\Bigl|\sum_ia_iX_i\Bigr|^2 .
+\]
+The singular parts $-a_j J(X_i-X_j)/\ell_{ij}^2$ of the velocities preserve both
+$\sum a_iX_i$ and $\sum a_i|X_i|^2$. \phantomsection\label{def:Ureg}The remaining part of $\dot X_i$ is
+$U_1(X_i)$, where
+\[
+ U_1(p)=U(t,X(t),p)+\sum_ja_j\,J\nabla_1H(p,X_j)
+\]
+is one and the same field for all $i$, Lipschitz near the cluster, uniformly in $t$
+close to $T$. Therefore
+\[
+ \dot{\mathfrak M}=2\sum_ia_i\Bigl(\sum_ja_j\,(X_i-X_j)\Bigr)\cdot U_1(X_i).
+\]
+The coefficients $a_i\sum_ja_j(X_i-X_j)$ have sum zero and size $O(h)$, so that
+$U_1(X_i)$ may be replaced by $U_1(X_i)-U_1(X_1)=O(h)$. Hence
+$|\dot{\mathfrak M}|\le Ch^2$.
+
+\phantomsection\label{def:lij}Let $l_{ij}=\ell_{ij}/h$. Note that $\Theta=ab-Ac$. By \eqref{eq:loge},
+\begin{equation}\label{eq:scale}
+ \Theta\,\log h+\sum_{i<j}a_ia_j\log l_{ij}=O(1).
+\end{equation}
+Since $\Theta\ne0$ and $\log h\to-\infty$, along any sequence with convergent $l_{ij}$
+some limit is zero, and only one is, because the largest $l_{ij}$ is $1$. The other two
+limits are then $1$, and the two divergent terms in \eqref{eq:scale} must cancel. Hence
+the product $a_ia_j$ of the vanishing pair has the sign opposite to that of $\Theta$. If
+$\Theta<0$, this is the pair $\{1,2\}$, and $\mathfrak M/h^2\to-Ac<0$. If $\Theta>0$, the
+pair is $\{1,3\}$ or $\{2,3\}$, and $\mathfrak M/h^2$ tends to $b(a-c)$ or to $a(b-c)$,
+respectively; both are positive, because $\Theta>0$ means $c<ab/A<\min(a,b)$. In all
+cases $|\mathfrak M|\ge c_*h^2$ near $T$ for a constant $c_*>0$. Then
+$|\dot{\mathfrak M}|\le C|\mathfrak M|$, so $|\mathfrak M|$ stays bounded below. This
+contradicts $h\to0$ and proves part~(ii).
+
+\subsection{The case \texorpdfstring{$\Theta=0$}{Theta zero}}
+Now \eqref{eq:scale} reads $\sum a_ia_j\log l_{ij}=O(1)$. If one $l_{ij}$ tends to zero
+along a sequence, the other two tend to $1$ and the sum diverges. Hence all $l_{ij}$ are
+bounded below. Also $c=ab/A<A$, so the total strength $\sigma(A-c)$ is not zero, and the
+three vortices converge to one point. This proves part~(iii). The statements for
+negative times follow by the reversal $\tilde X(t)=X(-t)$, which changes the signs of all
+$a_i$ and preserves $\Theta$. \qed
+
+\section{Triple collisions}\label{sec:collide}
+
+We prove Proposition~\ref{prop:collide}. The solutions are perturbations of the classical
+self-similar solutions in the plane. Since $\Theta=0$ the signs are mixed, and we number
+the vortices as in Section~\ref{sec:three}, with $c=ab/(a+b)$. The total
+strength $a_1+a_2+a_3=\sigma(A-c)$ is not zero.
+
+\subsection{A planar profile}
+\phantomsection\label{def:planar}For three distinct points $\zeta=(\zeta_1,\zeta_2,\zeta_3)$ of the plane
+let
+\[
+ \mathfrak F_i(\zeta)=-\sum_{j\ne i}a_j\,\frac{J(\zeta_i-\zeta_j)}{|\zeta_i-\zeta_j|^2} .
+\]
+The map $\mathfrak F$ is invariant under translations, commutes with rotations, and is
+homogeneous of degree $-1$.
+
+\begin{lemma}\label{lem:profile}
+\phantomsection\label{def:profile}
+There are a non-collinear triple $\zeta^*$ and a number $\omega\ne0$ such that
+$\mathfrak F(\zeta^*)=-\frac12\zeta^*+\omega J\zeta^*$, where $J$ acts on each of the
+three points.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:epsp}Take a triangle with the squared side lengths $\ell_{12}^2=1$,
+$\ell_{13}^2=1+b\eps_2$, $\ell_{23}^2=1-a\eps_2$, where $\eps_2\ne0$ is small, translated so
+that $\sum_ia_i\zeta_i=0$. Then $\sum_{i<j}a_ia_j\ell_{ij}^2=0$. Under the planar flow
+$\dot\zeta=\mathfrak F(\zeta)$ both $\sum a_ia_j\ell_{ij}^2$ and
+$\sum a_ia_j\log\ell_{ij}^2$ are constant. So the derivative of the vector
+$(\ell_{12}^2,\ell_{13}^2,\ell_{23}^2)$ is annihilated by the two rows $(a_ia_j)$ and
+$(a_ia_j/\ell_{ij}^2)$. These are linearly independent, as the sides are not all equal,
+and both annihilate the vector itself, since $\sum a_ia_j\ell_{ij}^2=0$ and
+$\sum a_ia_j=\Theta=0$. Hence $\frac{d}{dt}\ell_{ij}^2=2\lambda_*\,\ell_{ij}^2$ with one
+number $\lambda_*$ for the three sides. \phantomsection\label{def:lam}A direct computation gives
+\[
+ \frac{d}{dt}\,\ell_{12}^2=-2a_3\,(\zeta_1-\zeta_2)\cdot J(\zeta_1-\zeta_3)
+ \Bigl(\frac1{\ell_{13}^2}-\frac1{\ell_{23}^2}\Bigr)\ne0 .
+\]
+Reflecting the triangle changes the sign of this expression, so we may arrange that
+$\lambda_*<0$. The residual velocities $\mathfrak F_i(\zeta)-\lambda_*\zeta_i$ do not change
+the side lengths to first order. Since the triangle is not collinear, they form an
+infinitesimal rigid motion $\mathsf b+\varsigma J\zeta_i$. \phantomsection\label{def:vars}Summing with the
+weights $a_i$ and using $\sum a_i\mathfrak F_i=0$ and $\sum a_i\zeta_i=0$ gives
+$\mathsf b=0$. Thus $\mathfrak F(\zeta)=\lambda_*\zeta+\varsigma J\zeta$. For the equilateral
+triangle of side $1$, of either orientation, one finds
+$\mathfrak F_i=-(a_1+a_2+a_3)J\zeta_i$. Hence $\varsigma\ne0$ for small $\eps_2$. Finally
+$\zeta^*=\sqrt{-2\lambda_*}\,\zeta$ has the desired property, with
+$\omega=-\varsigma/(2\lambda_*)$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:collide}}
+
+\begin{proof}
+\phantomsection\label{def:Freg}The system \eqref{eq:sys} reads $\dot X=\mathfrak F(X)+\mathfrak R(t,X)$
+with
+\[
+ \mathfrak R_i(t,Y)=\sum_ja_j\,J\nabla_1H(Y_i,Y_j)+U(t,Y,Y_i),
+\]
+which by (U4) is bounded and Lipschitz in $Y$ for $Y$ close to $(x_*,x_*,x_*)$ and $t$
+close to $T$. \phantomsection\label{def:self}Let $\tau=-\log(T-t)$, let $\mathcal R(\omega\tau)$ be the
+rotation by the angle $\omega\tau$, and look for
+\[
+ X_i=x_*+e^{-\tau/2}\,\mathcal R(\omega\tau)\bigl(\zeta_i^*+\xi_i(\tau)\bigr).
+\]
+By the properties of $\mathfrak F$ and Lemma~\ref{lem:profile}, $X$ solves the system if
+and only if $\xi=(\xi_1,\xi_2,\xi_3)$ satisfies
+\[
+ \xi'=\mathfrak L\xi+\mathfrak N(\xi)+\mathfrak f(\tau,\xi),
+\]
+\phantomsection\label{def:LNf}where the prime denotes $d/d\tau$,
+$\mathfrak L=D\mathfrak F(\zeta^*)+\frac12-\omega J$,
+$\mathfrak N(\xi)=\mathfrak F(\zeta^*+\xi)-\mathfrak F(\zeta^*)-D\mathfrak F(\zeta^*)\xi$,
+and $\mathfrak f(\tau,\xi)=e^{-\tau/2}\mathcal R(-\omega\tau)\,\mathfrak R(t,X)$. For a
+small radius $\varrho$, \phantomsection\label{def:varrho}on $|\xi|\le\varrho$ the function $\mathfrak N$
+has Lipschitz constant at most $C\varrho$ and $\mathfrak N(0)=0$; and for
+$\tau\ge\tau_0$ large, $|\mathfrak f|\le Ce^{-\tau/2}$, with Lipschitz constant in $\xi$
+at most $Ce^{-\tau}$.
+
+\phantomsection\label{def:Bsp}Choose $\alpha_0\in(0,1/2)$ such that no eigenvalue of $\mathfrak L$ has real
+part $-\alpha_0$, and let $\Pi_-,\Pi_+$\phantomsection\label{def:Pi} be the spectral projections of $\mathfrak L$ on
+the parts of the spectrum with real part less, respectively greater, than $-\alpha_0$.
+Let $\mathfrak B$ be the space of continuous functions $g$ on $[\tau_0,\infty)$ for which
+$\sup e^{\alpha_0(\tau-\tau_0)}|g(\tau)|$ is finite, with this norm, and define
+\[
+ (\mathfrak Tg)(\tau)=\int_{\tau_0}^{\tau}e^{\mathfrak L(\tau-\tau_1)}\Pi_-g(\tau_1)\,d\tau_1
+ -\int_\tau^\infty e^{\mathfrak L(\tau-\tau_1)}\Pi_+g(\tau_1)\,d\tau_1 .
+\]
+Then $(\mathfrak Tg)'=\mathfrak L\,\mathfrak Tg+g$, and $\mathfrak T$ is a bounded
+operator on $\mathfrak B$ with norm independent of $\tau_0$. On the ball of radius
+$\varrho$ in $\mathfrak B$, the map
+$\xi\mapsto\mathfrak T\bigl(\mathfrak N(\xi)+\mathfrak f(\cdot,\xi)\bigr)$ has Lipschitz
+constant at most $C(\varrho+e^{-\tau_0})$, and its value at $\xi=0$ has norm at most
+$Ce^{-\tau_0/2}$, because $\alpha_0<1/2$. Choosing first $\varrho$ small and then
+$\tau_0$ large, we obtain a fixed point. It solves the equation and tends to zero. The
+corresponding positions are distinct, converge to $x_*$, and their mutual distances are
+comparable to $e^{-\tau/2}=\sqrt{T-t}$.
+\end{proof}
+
+\section{Numerical illustrations}\label{sec:num}
+We illustrate the statements in one domain, the image of the unit disc under
+$w\mapsto w+0.35\,w^2$, which is smooth and not convex. There the Green function is
+explicit, since the disc Green function $\log\bigl(|1-w\bar w'|/|w-w'|\bigr)$ is carried
+over by the conformal map. The system \eqref{eq:sys} is taken without external field and
+integrated by an explicit Runge--Kutta method of order eight with relative tolerance
+$10^{-10}$. The computations play no role in the proofs. The field $J\nabla q$ of
+Figure~\ref{fig:field} is tangent to the level lines of $q$ shown in
+Figure~\ref{fig:levels}.
+
+\begin{figure}[htbp]
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_levels}
+\caption{Level lines $q=0.03,\ 0.08,\ 0.14,\ 0.2$ of the corrected distance.}\label{fig:levels}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_field}
+\caption{The directions of the field $J\nabla q$ at distances $0.05$ and $0.16$ from the boundary.}\label{fig:field}
+\end{minipage}
+\end{figure}
+
+Figures~\ref{fig:tsame}--\ref{fig:ddip} show three solutions: strengths $(1,0.7,1.3)$;
+strengths $(1,1,-0.8)$, so that $\Theta\ne0$; and a pair with strengths $(1,-1)$. The
+dots are the initial positions. The trajectories are drawn for $0\le t\le10$ in the first two
+cases and $0\le t\le5$ for the pair, and the distances for $0\le t\le60$, $0\le t\le60$ and $0\le t\le30$.
+
+\begin{figure}[htbp]
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_traj_same}
+\caption{Trajectories of three vortices of the same sign.}\label{fig:tsame}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_dist_same}
+\caption{Smallest distance to the boundary and smallest mutual distance for the solution of Figure~\ref{fig:tsame}.}\label{fig:dsame}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_traj_mixed}
+\caption{Trajectories with strengths $(1,1,-0.8)$.}\label{fig:tmixed}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_dist_mixed}
+\caption{Smallest distances for the solution of Figure~\ref{fig:tmixed}.}\label{fig:dmixed}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_traj_dipole}
+\caption{Trajectories of a pair with strengths $(1,-1)$, which runs to the boundary, splits, and returns.}\label{fig:tdip}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_dist_dipole}
+\caption{Smallest distances for the solution of Figure~\ref{fig:tdip}.}\label{fig:ddip}
+\end{minipage}
+\end{figure}
+
+For Figures~\ref{fig:hb} and~\ref{fig:hp} we took $150$ random initial positions for each
+of the strengths $(1,0.7,1.3)$ and $(1,1,-0.8)$ and followed each solution up to $t=8$.
+The smallest distance to the boundary over all runs was $1.2\cdot10^{-2}$ for the same
+sign and $6.2\cdot10^{-3}$ for mixed signs, and the smallest mutual distance was
+$5.1\cdot10^{-2}$ and $2.7\cdot10^{-2}$. The relative change of the energy stayed below
+$10^{-6}$ in every run.
+
+\begin{figure}[htbp]
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_hist_boundary}
+\caption{Smallest distance to the boundary in each run.}\label{fig:hb}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_hist_pair}
+\caption{Smallest mutual distance in each run.}\label{fig:hp}
+\end{minipage}
+\end{figure}
+
+The last two figures test the two-point estimate. We sampled pairs of points near the
+boundary and recorded the largest value of $|D_WG(p,p')|/(d(p)+d(p'))$ for
+$W=J\nabla q$, and the same quotient with $q$ replaced by $d$. The first stays near $25$
+as the points approach each other and the boundary (Figure~\ref{fig:rsep} shows it
+against $|p-p'|$). The second grows like the reciprocal
+of the distance to the boundary, so the term $\kappa d^2/2$ in $q$ cannot be left out.
+
+\begin{figure}[htbp]
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_ratio_sep}
+\caption{The largest quotient as a function of $|p-p'|$, with $d(p)$ equal to $0.001$, $0.01$ or $0.08$.}\label{fig:rsep}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{fig_ratio_d}
+\caption{The largest quotient as a function of $d=d(p)$, with $|p-p'|$ equal to $0.3\,d$ or $10^{-5}$.}\label{fig:rd}
+\end{minipage}
+\end{figure}
+
+\section{Concluding remarks}\label{sec:remarks}
+
+The constants in Lemma~\ref{lem:wallset} and in Section~\ref{sec:three} depend on the
+solution, for instance through the bound for the energy and the distance between groups
+of vortices. The arguments give no lower bound for distances which is uniform over
+infinite time, or explicit in the initial data.
+
+The boundary regularity $C^{2,1}$ is used through the Lipschitz continuity of the
+curvature, in Lemma~\ref{lem:mu} and in the construction of $q$. We do not know whether
+it can be weakened.
+
+Part (i) of Theorem~\ref{thm:three} is proved for three vortices. For more vortices,
+Lemma~\ref{lem:wallset} shows that a set of vortices which tends to the boundary, while
+the others stay away from it, must contain both signs.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Can the boundary regularity $C^{2,1}$ be weakened? It enters through the Lipschitz continuity of the curvature.
+\item For four or more vortices with strengths of both signs, can a vortex reach the boundary in finite time?
+\item All solutions with strengths of the same sign are global. For $U=0$ and three or more such vortices, are the mutual distances and the distances to the boundary bounded below uniformly in time?
+\item For three vortices with $a_1a_2+a_1a_3+a_2a_3=0$, the initial positions that end in a triple collision form a set of measure zero for the system of \cite[equation~(5)]{Donati} \cite[Theorem~1.2]{Donati}. What is its dimension?
+\item Can the distances along a global solution be bounded explicitly in terms of the initial data?
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+\begin{flushleft}
+The figures of Section~\ref{sec:num} are produced by the script \texttt{figures.py}; the proofs do not rely
+on computer calculations. The script and the source of this paper are in the repository
+\url{https://github.com/yspennstate/point-vortices-bounded-domains}. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{flushleft}
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\begin{thebibliography}{99}
+
+\bibitem{Donati}
+M.~Donati,
+\emph{Two-dimensional point vortex dynamics in bounded domains: global existence for
+almost every initial data}, SIAM J. Math. Anal. \textbf{54} (2022), 79--113;
+\href{https://arxiv.org/abs/2106.08288}{arXiv:2106.08288}. Statement and equation numbers
+refer to the first arXiv version.
+
+\bibitem{DGC}
+M.~Donati and L.~Godard-Cadillac,
+\emph{H\"older regularity for collapses of point-vortices}, Nonlinearity \textbf{36}
+(2023), 5773; \href{https://arxiv.org/abs/2111.14230}{arXiv:2111.14230}. Statement
+numbers refer to the arXiv version.
+
+\bibitem{DGI}
+M.~Donati, L.~Godard-Cadillac and D.~Iftimie,
+\emph{On the dynamics of point vortices with positive intensities collapsing with the
+boundary}, Physica D (2024),
+\href{https://doi.org/10.1016/j.physd.2024.134402}{doi:10.1016/j.physd.2024.134402};
+\href{https://arxiv.org/abs/2403.17900}{arXiv:2403.17900v2}. Statement and equation
+numbers refer to the arXiv version.
+
+\bibitem{DKK}
+T.~D.~Drivas, B.~A.~Khanikati and V.~A.~Khanikati,
+\emph{On the collapse of three point vortices on surfaces},
+\href{https://arxiv.org/abs/2607.16490}{arXiv:2607.16490} (2026).
+
+\bibitem{FejozWang}
+J.~F\'ejoz and Q.~Wang,
+\emph{On the dynamics of two vortices in a domain},
+\href{https://arxiv.org/abs/2611.37638}{arXiv:2611.37638v2} (2026).
+
+\bibitem{FRRO}
+X.~Fern\'andez-Real and X.~Ros-Oton,
+\emph{Regularity theory for elliptic PDE},
+\href{https://arxiv.org/abs/2301.01564}{arXiv:2301.01564}. Statement numbers refer to
+the arXiv version.
+
+\bibitem{GrottoPappalettera}
+F.~Grotto and U.~Pappalettera,
+\emph{Burst of point vortices and non-uniqueness of 2D Euler equations},
+\href{https://arxiv.org/abs/2011.13329}{arXiv:2011.13329}. Statement numbers refer to the
+arXiv version.
+
+\bibitem{YangI}
+C.~Yang,
+\emph{On the finite-time singularities of point-vortex systems I: the half-plane},
+\href{https://arxiv.org/abs/2611.01014}{arXiv:2611.01014v2} (2026).
+
+\bibitem{YangII}
+C.~Yang,
+\emph{On the finite-time singularities of point-vortex systems II: upper right
+quadrant}, \href{https://arxiv.org/abs/2611.30946}{arXiv:2611.30946} (2026).
+
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+A few AI agents worked on this paper, in separate roles. An agent running OpenAI Codex (model \texttt{gpt-6.3-astra}, high reasoning effort) proposed the statements and wrote the first proofs. Other agents, running Anthropic's Claude (model Claude Sonnet 5.6, high effort), acted as referee, writer and second reader: they checked the proofs, corrected them where needed, searched for earlier work, wrote the manuscript, and wrote and ran the script for the figures. The proofs have no formal certification, and no person has refereed them. The questions come from the work of Donati, Godard-Cadillac and Iftimie on collisions and escape to the boundary~\cite{Donati,DGC,DGI}. They also come from the work of F\'ejoz and Wang~\cite{FejozWang} on two vortices and of Yang~\cite{YangI,YangII} on three vortices in special domains. The statements build on these results. The author set the research direction. The author takes full responsibility for the content.
+
+\clearpage
+\section*{Table of notation}
+
+
+\noindent Letters $C$, $C_\eps$ denote positive constants whose value may change from one
+statement to the next. The letters $i$, $j$, $l$, $n$ are also used as indices. Standard
+notation: $\eps$ denotes a small positive number, $\mathsf x$ a variable of integration,
+and $t_1$, $\tau_1$ auxiliary times; $\nabla$, $\nabla_i$ (the gradient in the position of
+the $i$-th vortex), $D$, $D^j$ and $\partial$ denote derivatives, $O$ and $o$ are the
+usual order symbols, $\Re$ and $\Im$ for real
+and imaginary parts, $\mathrm{Id}$ for the identity matrix, $\otimes$ for the tensor
+product, $\dist$ and $\diam$ for distance and diameter, $C^{k,\alpha}$ for the H\"older
+spaces and $C^k_c$ for compactly supported functions.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}
+                  >{\raggedright\arraybackslash}p{0.51\textwidth} l l}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition}\\
+\hline
+\endhead
+$\Om$, $\bOm$, $\dOm$ & bounded domain with $C^{2,1}$ boundary, its closure, its boundary & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:Om]{p.\,\pageref*{def:Om}} \\
+$\R$, $\Cx$, $i$ & real and complex numbers, imaginary unit; $\R^2$ is identified with $\Cx$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:Om]{p.\,\pageref*{def:Om}} \\
+$d(p)$ & distance from $p$ to $\dOm$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:d]{p.\,\pageref*{def:d}} \\
+$J$ & rotation taking $(v_1,v_2)$ to $(-v_2,v_1)$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:J]{p.\,\pageref*{def:J}} \\
+$p$, $p'$ & points of $\Om$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:points]{p.\,\pageref*{def:points}} \\
+$G$, $\nabla_1G$ & Dirichlet Green function, its gradient in the first argument & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:G]{p.\,\pageref*{def:G}} \\
+$H$ & regular part of $G$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:H]{p.\,\pageref*{def:H}} \\
+$L$ & constant not smaller than $\diam\Om$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:Ld]{p.\,\pageref*{def:Ld}} \\
+$B$ & Robin function & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:B]{p.\,\pageref*{def:B}} \\
+$N$ & number of vortices & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:N]{p.\,\pageref*{def:N}} \\
+$a_i$; $a_1$, $a_2$, $a_3$ & strength of the $i$-th vortex; the three strengths when $N=3$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:a]{p.\,\pageref*{def:a}} \\
+$\Conf$, $Y$ & configurations of $N$ distinct points of $\Om$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:Conf]{p.\,\pageref*{def:Conf}} \\
+$\Tm$, $t$, $U$ & time interval, time, external field & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:U]{p.\,\pageref*{def:U}} \\
+$M(t)$ & bound for the $C^1$ norm of $U$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:M]{p.\,\pageref*{def:M}} \\
+$X$, $X_i$ & solution, position of the $i$-th vortex & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:X]{p.\,\pageref*{def:X}} \\
+$\Theta$ & sum of the pairwise products, $a_1a_2+a_1a_3+a_2a_3$ & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:Theta]{p.\,\pageref*{def:Theta}} \\
+$\Gamma_n$ (also $\Gamma_1$), $\varpi_n$, $\nu$ & inner boundary components, their harmonic measures, number of holes & \hyperref[ssec:euler]{\S\ref*{ssec:euler}} & \hyperref[def:wm]{p.\,\pageref*{def:wm}} \\
+$c_n$ & coefficients of the harmonic fields & \hyperref[ssec:euler]{\S\ref*{ssec:euler}} & \hyperref[def:cn]{p.\,\pageref*{def:cn}} \\
+$D_c$, $D_c^+$, $I_c$; $z$, $w$ & disc, half-disc, interval; $z=x+iy$, $w=u+iv$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:halfdisc]{p.\,\pageref*{def:halfdisc}} \\
+$\alpha$ & fixed H\"older exponent & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:alpha]{p.\,\pageref*{def:alpha}} \\
+$f$ & conformal boundary chart & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:f]{p.\,\pageref*{def:f}} \\
+$p_0$, $p_1$, $\mathsf u$, $\mathsf v$, $\Phi$ & boundary point, pole, Green function, conjugate and inverse chart used to build $f$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:uvPhi]{p.\,\pageref*{def:uvPhi}} \\
+$\lambda_0$ & scale of the chart & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:lam0]{p.\,\pageref*{def:lam0}} \\
+$\mu$ & ratio, $f''/f'$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:mu]{p.\,\pageref*{def:mu}} \\
+$\kappa$ & curvature of $\dOm$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:kappa]{p.\,\pageref*{def:kappa}} \\
+$\theta$, $\mathsf s$ & tangent angle and arclength of $\dOm$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:sarc]{p.\,\pageref*{def:sarc}} \\
+$\chi$, $g_0$, $\tilde g_0$, $\mathcal P_y$ & cut-off, cut-off trace of $\Im\mu$, its Poisson extension, Poisson kernel & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:beta]{p.\,\pageref*{def:beta}} \\
+$r$, $R$ & the two distances, $|z-w|$, $|z-\bar w|$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:rR]{p.\,\pageref*{def:rR}} \\
+$K$ & difference, $G(f(z),f(w))-\log(R/r)$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:K]{p.\,\pageref*{def:K}} \\
+$K_0$ & quotient, $K/(yv)$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:k]{p.\,\pageref*{def:k}} \\
+$\eta_0$ & radial mollifier & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:eta0]{p.\,\pageref*{def:eta0}} \\
+$\delta_0$, $\eps_0$ & widths fixing which pairs of points lie in a common chart & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:deps]{p.\,\pageref*{def:deps}} \\
+$Z$, $D_ZG$ & vector field, derivative of $G$ with both points moving along $Z$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:DZ]{p.\,\pageref*{def:DZ}} \\
+$V_Z$ & $Z$ read in a chart & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:VZ]{p.\,\pageref*{def:VZ}} \\
+$\Psi$ & composition, $G(f(\cdot),p')$ & \hyperref[sec:charts]{\S\ref*{sec:charts}} & \hyperref[def:Psi]{p.\,\pageref*{def:Psi}} \\
+$\delta_1$, $\pi$ & width of the collar, nearest boundary point & \hyperref[ssec:q]{\S\ref*{ssec:q}} & \hyperref[def:collar]{p.\,\pageref*{def:collar}} \\
+$\mathsf p(\mathsf s)$, $\mathbf t$, $\mathbf n$ & boundary parametrisation, unit tangent, inward unit normal & \hyperref[ssec:q]{\S\ref*{ssec:q}} & \hyperref[def:tn]{p.\,\pageref*{def:tn}} \\
+$\kappa_1$, $\eta$, $\tilde k$, $k$ & Lipschitz extension of $\kappa$, mollifier, mollification, extended curvature & \hyperref[ssec:q]{\S\ref*{ssec:q}} & \hyperref[def:ext]{p.\,\pageref*{def:ext}} \\
+$\chi_1$, $q$, $W$ & cut-off, corrected distance, the field $J\nabla q$ & \hyperref[ssec:q]{\S\ref*{ssec:q}} & \hyperref[def:qW]{p.\,\pageref*{def:qW}} \\
+$E$ & the matrix, $D^2q+k\,\mathrm{Id}$ & \hyperref[ssec:q]{\S\ref*{ssec:q}} & \hyperref[def:E]{p.\,\pageref*{def:E}} \\
+$V$ & $W$ read in a chart & \hyperref[ssec:two]{\S\ref*{ssec:two}} & \hyperref[def:V]{p.\,\pageref*{def:V}} \\
+$\mathsf h$ & a vector on which a derivative acts & \hyperref[ssec:two]{\S\ref*{ssec:two}} & \hyperref[def:hv]{p.\,\pageref*{def:hv}} \\
+$\gamma$, $\mathcal E$ & main part and remainder of $DV$ & \hyperref[ssec:two]{\S\ref*{ssec:two}} & \hyperref[def:gamma]{p.\,\pageref*{def:gamma}} \\
+$\phi$ & real part, $\Re\gamma$ & \hyperref[ssec:two]{\S\ref*{ssec:two}} & \hyperref[def:phi]{p.\,\pageref*{def:phi}} \\
+$\unit$, $z_\vartheta$ & $(z-w)/r$, point of the segment from $w$ to $z$ & \hyperref[ssec:two]{\S\ref*{ssec:two}} & \hyperref[def:n]{p.\,\pageref*{def:n}} \\
+$F(\vartheta)$ & $\phi$ on the lifted segment & \hyperref[ssec:two]{\S\ref*{ssec:two}} & \hyperref[def:Fl]{p.\,\pageref*{def:Fl}} \\
+$T$ & finite positive time & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:T]{p.\,\pageref*{def:T}} \\
+$\psi$, $Z=J\nabla\psi$ & test function or $q$, its rotated gradient & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:Zpsi]{p.\,\pageref*{def:Zpsi}} \\
+$\meas$ & weak limit of $\sum_ia_i\delta_{X_i}$ in $\Om$ & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:meas]{p.\,\pageref*{def:meas}} \\
+$\Xi$, $\boldsymbol\delta_{\Xi_i}$ & limit configuration, unit mass & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:Xi]{p.\,\pageref*{def:Xi}} \\
+$\Ham$ & energy & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:Ham]{p.\,\pageref*{def:Ham}} \\
+$\mathcal A$, $S$ & vortices tending to $\dOm$, $\sum_{\mathcal A}|a_i|q(X_i)$ & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:QS]{p.\,\pageref*{def:QS}} \\
+$\tilde X$ & time-reversed solution & \hyperref[sec:wall]{\S\ref*{sec:wall}} & \hyperref[def:rev]{p.\,\pageref*{def:rev}} \\
+$a$, $b$, $c$, $\sigma$ & sizes and sign of the strengths & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:abc]{p.\,\pageref*{def:abc}} \\
+$A$ & the sum, $a+b$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:A]{p.\,\pageref*{def:A}} \\
+$\rho$, $P$, $d_i$ & $|X_1-X_2|$, weighted centre of the pair, $d(X_i)$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:pair]{p.\,\pageref*{def:pair}} \\
+$\delta$, $s$, $m$ & distances and their minimum, $d(P)$, $|P-X_3|$, $\min(\delta,d_3,s)$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:delta]{p.\,\pageref*{def:delta}} \\
+$\beta_1$, $\beta_2$, $\beta_3$ & exponents in the bound for $\rho$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:expo]{p.\,\pageref*{def:expo}} \\
+$\eps_1$ & smallness required of $\rho/\min(d_1,d_2)$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:expo]{p.\,\pageref*{def:expo}} \\
+$\mathcal K$ & energy of the pair seen as one vortex, with the third & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:Kfun]{p.\,\pageref*{def:Kfun}} \\
+$\mathsf B_P$, $\mathsf B_3$ & discs of radius $m/4$ about $P$ and $X_3$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:discs]{p.\,\pageref*{def:discs}} \\
+$b_1$, $b_2$ & the two numbers, $a$, $b$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:bi]{p.\,\pageref*{def:bi}} \\
+$\dmax$, $\Lambda$ & $\max d_i$, signed sum of the $q(X_i)$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:Lam]{p.\,\pageref*{def:Lam}} \\
+$Q$, $t_n$, $t_n'$ & drop factor, record times and first times of the drop & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:records]{p.\,\pageref*{def:records}} \\
+$\lambda_1$, $\lambda_2$ & limits of $\delta/\dmax$ and $d_3/\dmax$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:uv]{p.\,\pageref*{def:uv}} \\
+$c_0$ & lower bound for $m/\dmax$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:c0]{p.\,\pageref*{def:c0}} \\
+$\beta$, $C_1$ & $\frac12(A^2+c^2)$, bound for $\mathcal K-\beta\log\dmax$ & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[def:betaK]{p.\,\pageref*{def:betaK}} \\
+$\mathcal Z$, $\ell_{ij}$, $h$ & compact subset of $\Om$, mutual distances, their maximum & \hyperref[sec:interior]{\S\ref*{sec:interior}} & \hyperref[def:h]{p.\,\pageref*{def:h}} \\
+$\mathfrak M$ & weighted sum of squared distances, $\sum_{i<j}a_ia_j\ell_{ij}^2$ & \hyperref[sec:interior]{\S\ref*{sec:interior}} & \hyperref[def:moment]{p.\,\pageref*{def:moment}} \\
+$U_1$ & regular part of the velocity field & \hyperref[sec:interior]{\S\ref*{sec:interior}} & \hyperref[def:Ureg]{p.\,\pageref*{def:Ureg}} \\
+$l_{ij}$, $c_*$ & $\ell_{ij}/h$, lower bound for $|\mathfrak M|/h^2$ & \hyperref[sec:interior]{\S\ref*{sec:interior}} & \hyperref[def:lij]{p.\,\pageref*{def:lij}} \\
+$x_*$, $t_0$ & collision point and initial time in Proposition~\ref{prop:collide} & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:xstar]{p.\,\pageref*{def:xstar}} \\
+$\zeta$, $\mathfrak F$ & planar configuration, planar velocity & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:planar]{p.\,\pageref*{def:planar}} \\
+$\zeta^*$, $\omega$ & self-similar profile and its rotation rate & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:profile]{p.\,\pageref*{def:profile}} \\
+$\eps_2$ & shape parameter of the triangle & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:epsp]{p.\,\pageref*{def:epsp}} \\
+$\lambda_*$ & rate of contraction & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:lam]{p.\,\pageref*{def:lam}} \\
+$\mathsf b$, $\varsigma$ & translation and rotation of the rigid motion & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:vars]{p.\,\pageref*{def:vars}} \\
+$\mathfrak R$ & regular part of the velocities & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:Freg]{p.\,\pageref*{def:Freg}} \\
+$\tau$, $\tau_0$, $\mathcal R$, $\xi_i$ & logarithmic time and its initial value, rotation, perturbation of the profile & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:self]{p.\,\pageref*{def:self}} \\
+$\mathfrak L$, $\mathfrak N$, $\mathfrak f$ & linear part, nonlinear part, forcing & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:LNf]{p.\,\pageref*{def:LNf}} \\
+$\varrho$ & radius of the ball for the fixed point & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:varrho]{p.\,\pageref*{def:varrho}} \\
+$\alpha_0$, $\Pi$ ($\Pi_\pm$), $\mathfrak B$, $g$, $\mathfrak T$ & weight exponent, spectral projections, weighted space, a function in it, solution operator & \hyperref[sec:collide]{\S\ref*{sec:collide}} & \hyperref[def:Bsp]{p.\,\pageref*{def:Bsp}} \\
+$\dist$, $\diam$ & distance from a point to a set; diameter of a set & \hyperref[sec:setting]{\S\ref*{sec:setting}} & \hyperref[def:d]{p.\,\pageref*{def:d}} \\
+\end{longtable}
+
+\end{document}
