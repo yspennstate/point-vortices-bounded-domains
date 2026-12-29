@@ -10,7 +10,7 @@ DOI: [10.5281/zenodo.25676317](https://doi.org/10.5281/zenodo.25676317)
 
 ## Files
 
-- `paper.pdf`: the paper
+- [`paper.pdf`](paper.pdf): the paper
 - `paper.tex`: LaTeX source
 - `figures.py`: script for the figures (Python with NumPy, SciPy and Matplotlib)
 - `fig_*.pdf`: the figures
